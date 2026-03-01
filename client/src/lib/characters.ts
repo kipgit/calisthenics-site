@@ -517,6 +517,30 @@ export const characters: Character[] = [
     flipUrl: C+"aa_06_dusk_wheelchair_dancer_action-F2EEv4d3sxmmv9rTsK6HLg.png", flipLabel: "Sunset Studio Flow",
     category: "adaptive", tags: ["wheelchair","dance","graceful","adaptive","flow"], activity: "Wheelchair Dance", setting: "Studio"
   },
+  // ═══════════════════════════════════════════
+  // CALI CHEST-TATTOOED CHARACTERS
+  // ═══════════════════════════════════════════
+  {
+    id: "cali-muscular", name: "Cali Gothic", archetype: "Raw Strength", age: 28,
+    build: "Muscular, defined", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
+    movement: "Calisthenics", imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_01_shadow_muscular_chesttatt_base-MdJzKPcBZRftGViUFo4YX2.webp",
+    flipUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_01_shadow_muscular_muscleup-HT9rSN4pDEYmBMgrNqJguA.webp", flipLabel: "Beach Park Muscle-Up",
+    category: "wave3" as const, tags: ["cali tattoo","chest tattoo","gothic lettering","muscular","shirtless","muscle-up","beach park"], activity: "Calisthenics", setting: "Beach"
+  },
+  {
+    id: "cali-script", name: "Cali Script", archetype: "Flow & Core", age: 25,
+    build: "Lean, athletic", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
+    movement: "Handbalancing", imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_02_ember_lean_chesttatt_base-62PPBDYFEhFUefMsR6Asv2.webp",
+    flipUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_02_ember_lean_wallhandstand-jdfC7KW7GFuZ3qmqCdSzzo.webp", flipLabel: "Graffiti Wall Handstand",
+    category: "wave3" as const, tags: ["cali tattoo","chest tattoo","script lettering","lean","handstand","graffiti","street art"], activity: "Handbalancing", setting: "Urban"
+  },
+  {
+    id: "cali-block", name: "Cali Block", archetype: "Raw Strength", age: 32,
+    build: "Stocky, muscular", genderExpression: "Masculine", skinTone: "Slate", skinToneHex: "#7A8494",
+    movement: "Weighted Calisthenics", imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_03_slate_stocky_chesttatt_base-3Bnuh4skDHpTUTFTCooaHa.webp",
+    flipUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/cali_03_slate_stocky_deadhang-Wdf9zseCANHvgpXhMLBAdJ.webp", flipLabel: "Coastal Dead Hang",
+    category: "wave3" as const, tags: ["cali tattoo","chest tattoo","block letters","stocky","locs","dead hang","coastal","beard"], activity: "Weighted Calisthenics", setting: "Beach"
+  },
 ];
 
 // ═══════════════════════════════════════════

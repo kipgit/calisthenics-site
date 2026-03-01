@@ -24,6 +24,7 @@ import {
   type Mentorship,
   type FoodItem,
 } from "@/lib/connections";
+import { downloadCharacterZip } from "@/lib/zip-download";
 import {
   Copy,
   Check,
@@ -43,6 +44,8 @@ import {
   UtensilsCrossed,
   ArrowRight,
   Network,
+  Package,
+  Loader2,
 } from "lucide-react";
 
 function copyToClipboard(text: string) {
@@ -58,6 +61,7 @@ function NavBar({ activeSection }: { activeSection: string }) {
     { id: "palette", label: "Palette", icon: Palette },
     { id: "style", label: "Style Guide", icon: Eye },
     { id: "connections", label: "Crews", icon: Network },
+    { id: "downloads", label: "Downloads", icon: Package },
     { id: "prompts", label: "Prompts", icon: FileText },
   ];
 
@@ -1359,6 +1363,182 @@ function ConnectionsSection() {
   );
 }
 
+/* ─── Downloads Section — ZIP Asset Packs ─── */
+function DownloadsSection() {
+  const [downloading, setDownloading] = useState<string | null>(null);
+  const [progress, setProgress] = useState({ current: 0, total: 0, label: "" });
+
+  const packs = [
+    {
+      id: "all",
+      title: "Complete Library",
+      description: "Every character, every card, every scene. The full Moveseum universe.",
+      filter: () => characters,
+      count: characters.length,
+      accent: "#5ECFFF",
+    },
+    {
+      id: "reference",
+      title: "OG Reference",
+      description: "The original 6 characters that started it all.",
+      filter: () => characters.filter(c => c.category === "reference"),
+      count: characters.filter(c => c.category === "reference").length,
+      accent: "#A87FE8",
+    },
+    {
+      id: "wave1",
+      title: "Wave 1 — Street",
+      description: "Parkour, longboarding, flowrope, weighted calisthenics.",
+      filter: () => characters.filter(c => c.category === "wave1"),
+      count: characters.filter(c => c.category === "wave1").length,
+      accent: "#5ECFFF",
+    },
+    {
+      id: "wave2",
+      title: "Wave 2 — Flow",
+      description: "Handbalancing, rings, bo staff, slacklining, ground flow.",
+      filter: () => characters.filter(c => c.category === "wave2"),
+      count: characters.filter(c => c.category === "wave2").length,
+      accent: "#A87FE8",
+    },
+    {
+      id: "wave3",
+      title: "Wave 3 — Expand",
+      description: "Rope climbing, acro yoga, dance fitness, tai chi, tricking, and Cali tattooed characters.",
+      filter: () => characters.filter(c => c.category === "wave3"),
+      count: characters.filter(c => c.category === "wave3").length,
+      accent: "#5ECFFF",
+    },
+    {
+      id: "adaptive",
+      title: "Adaptive Athletics",
+      description: "Wheelchair basketball, blade running, seated archery, adaptive climbing.",
+      filter: () => characters.filter(c => c.category === "adaptive"),
+      count: characters.filter(c => c.category === "adaptive").length,
+      accent: "#F59E0B",
+    },
+  ];
+
+  const handleDownload = async (pack: typeof packs[0]) => {
+    setDownloading(pack.id);
+    try {
+      await downloadCharacterZip(
+        pack.filter(),
+        `moveseum_${pack.id}_pack`,
+        (p) => setProgress(p)
+      );
+    } catch (e) {
+      console.error("Download failed:", e);
+    } finally {
+      setDownloading(null);
+      setProgress({ current: 0, total: 0, label: "" });
+    }
+  };
+
+  return (
+    <section id="downloads" className="py-24 relative">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#5ECFFF]/20 to-transparent" />
+      </div>
+
+      <div className="container">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-12"
+        >
+          <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-3">Asset Packs</p>
+          <h2 className="font-display font-extrabold text-4xl text-foreground mb-4">
+            Download Library
+          </h2>
+          <p className="text-muted-foreground max-w-lg">
+            Grab character packs as ZIP files. Each includes base cards, flip cards, California lifestyle scenes, and metadata JSON for every character.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {packs.map((pack, i) => (
+            <motion.div
+              key={pack.id}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }}
+              className="group relative rounded-xl border border-border bg-white/[0.02] p-6 hover:border-white/20 transition-all duration-300"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: pack.accent + "15" }}
+                >
+                  <Package className="w-5 h-5" style={{ color: pack.accent }} />
+                </div>
+                <span className="font-mono text-xs px-2 py-1 rounded-full border border-border text-muted-foreground">
+                  {pack.count} characters
+                </span>
+              </div>
+
+              <h3 className="font-display font-bold text-lg text-foreground mb-2">{pack.title}</h3>
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{pack.description}</p>
+
+              <button
+                onClick={() => handleDownload(pack)}
+                disabled={downloading !== null}
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 disabled:opacity-50"
+                style={{
+                  backgroundColor: downloading === pack.id ? pack.accent + "30" : pack.accent + "15",
+                  color: pack.accent,
+                  border: `1px solid ${pack.accent}30`,
+                }}
+              >
+                {downloading === pack.id ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>{progress.total > 0 ? `${Math.round((progress.current / progress.total) * 100)}%` : "Preparing..."}</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4" />
+                    <span>Download ZIP</span>
+                  </>
+                )}
+              </button>
+
+              {downloading === pack.id && progress.label && (
+                <div className="mt-3">
+                  <div className="w-full h-1 rounded-full bg-white/5 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${progress.total > 0 ? (progress.current / progress.total) * 100 : 0}%`,
+                        backgroundColor: pack.accent,
+                      }}
+                    />
+                  </div>
+                  <p className="font-mono text-[10px] text-muted-foreground mt-1.5 truncate">{progress.label}</p>
+                </div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-8 p-4 rounded-lg border border-border bg-white/[0.01] flex items-start gap-3"
+        >
+          <FileText className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Each ZIP includes a <span className="text-foreground font-medium">README.md</span> with style rules (gray skin palette, "Cali" tattoo convention, neural glow specs) and per-character <span className="text-foreground font-medium">metadata.json</span> files for integration into your pipeline.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Footer ─── */
 function Footer() {
   return (
@@ -1410,6 +1590,7 @@ export default function Home() {
       <PaletteSection />
       <StyleGuideSection />
       <ConnectionsSection />
+      <DownloadsSection />
       <PromptLibrarySection />
       <Footer />
     </div>
