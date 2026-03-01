@@ -1,25 +1,47 @@
 /*
- * Moveseum Brand Kit Asset Library
+ * Moveseum Brand Kit Asset Library — v2.0
  * Design: Neural Canvas — Bioluminescent Dark Gallery
- * Deep black canvas, characters glow against darkness,
- * neural cyan/purple as UI accent language
+ * Card-flip mechanic, 54+ characters, CA lifestyle activities
+ * Tattoo rule: "Cali" only | Anatomy rule: 2 legs, 2 arms unless adaptive
  */
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { characters, skinTones, brandColors, archetypes, type Character } from "@/lib/characters";
-import { Copy, Check, X, Download, ChevronDown, Zap, Eye, Palette, Users, FileText, Search } from "lucide-react";
+import {
+  characters,
+  sceneCards,
+  skinTones,
+  brandColors,
+  activities,
+  type Character,
+} from "@/lib/characters";
+import {
+  Copy,
+  Check,
+  X,
+  Download,
+  ChevronDown,
+  Zap,
+  Eye,
+  Palette,
+  Users,
+  FileText,
+  Search,
+  RotateCcw,
+  MapPin,
+  Dumbbell,
+} from "lucide-react";
 
-// ─── Utility ───
 function copyToClipboard(text: string) {
   navigator.clipboard.writeText(text);
 }
 
-// ─── Navigation ───
+/* ─── Navigation ─── */
 function NavBar({ activeSection }: { activeSection: string }) {
   const sections = [
     { id: "hero", label: "Home", icon: Zap },
     { id: "roster", label: "Roster", icon: Users },
+    { id: "scenes", label: "Scenes", icon: MapPin },
     { id: "palette", label: "Palette", icon: Palette },
     { id: "style", label: "Style Guide", icon: Eye },
     { id: "prompts", label: "Prompts", icon: FileText },
@@ -33,7 +55,7 @@ function NavBar({ activeSection }: { activeSection: string }) {
             <Zap className="w-4 h-4 text-black" />
           </div>
           <span className="font-display font-bold text-lg tracking-tight">MOVESEUM</span>
-          <span className="text-xs font-mono text-muted-foreground ml-1 hidden sm:inline">BRAND KIT</span>
+          <span className="text-xs font-mono text-muted-foreground ml-1 hidden sm:inline">BRAND KIT v2.0</span>
         </div>
         <div className="hidden md:flex items-center gap-1">
           {sections.map((s) => (
@@ -50,16 +72,18 @@ function NavBar({ activeSection }: { activeSection: string }) {
             </a>
           ))}
         </div>
+        <div className="flex items-center gap-2 md:hidden">
+          <span className="font-mono text-xs text-[#5ECFFF]">{characters.length} chars</span>
+        </div>
       </div>
     </nav>
   );
 }
 
-// ─── Hero Section ───
+/* ─── Hero Section ─── */
 function HeroSection() {
   return (
     <section id="hero" className="relative min-h-[90vh] flex items-center overflow-hidden pt-16">
-      {/* Ambient glow background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-[#5ECFFF] opacity-[0.04] blur-[120px]" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-[#A87FE8] opacity-[0.05] blur-[100px]" />
@@ -67,7 +91,6 @@ function HeroSection() {
 
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left: Text */}
           <div className="space-y-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -75,7 +98,7 @@ function HeroSection() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-4">
-                Brand Asset Library v1.0
+                Brand Asset Library v2.0 — California Athletics
               </p>
               <h1 className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
                 <span className="text-gradient-neural">Moveseum</span>
@@ -92,8 +115,8 @@ function HeroSection() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg text-muted-foreground max-w-md leading-relaxed"
             >
-              A living museum of movement. Inclusive calisthenics characters with
-              cel-shaded urban aesthetics and neural energy — every body, every story.
+              A living museum of movement. Street workout, parkour, climbing, flow arts,
+              longboarding, calisthenics — every body, every story. You live super.
             </motion.p>
 
             <motion.div
@@ -108,13 +131,13 @@ function HeroSection() {
               </div>
               <div className="w-px h-8 bg-border" />
               <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-3xl text-foreground">{skinTones.length}</span>
-                <span className="text-sm text-muted-foreground">Skin Tones</span>
+                <span className="font-display font-bold text-3xl text-foreground">{characters.length * 2}</span>
+                <span className="text-sm text-muted-foreground">Cards</span>
               </div>
               <div className="w-px h-8 bg-border" />
               <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-3xl text-foreground">10</span>
-                <span className="text-sm text-muted-foreground">Prompts</span>
+                <span className="font-display font-bold text-3xl text-foreground">{sceneCards.length}</span>
+                <span className="text-sm text-muted-foreground">Scenes</span>
               </div>
             </motion.div>
 
@@ -132,10 +155,10 @@ function HeroSection() {
                 <ChevronDown className="w-4 h-4" />
               </a>
               <a
-                href="#prompts"
+                href="#scenes"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border text-foreground font-semibold text-sm hover:bg-white/5 transition-colors"
               >
-                Prompt Library
+                CA Scenes
               </a>
             </motion.div>
           </div>
@@ -169,7 +192,6 @@ function HeroSection() {
                     <p className="font-mono text-[10px] text-[#5ECFFF]">{char.skinTone}</p>
                     <p className="text-xs font-semibold text-white truncate">{char.name}</p>
                   </div>
-                  {/* Ambient glow on hover */}
                   <div className="absolute -inset-1 rounded-lg bg-gradient-to-br from-[#5ECFFF]/0 to-[#A87FE8]/0 group-hover:from-[#5ECFFF]/20 group-hover:to-[#A87FE8]/20 transition-all duration-500 -z-10 blur-xl" />
                 </motion.div>
               ))}
@@ -181,8 +203,10 @@ function HeroSection() {
   );
 }
 
-// ─── Character Card ───
-function CharacterCard({ character, onClick }: { character: Character; onClick: () => void }) {
+/* ─── Flip Card Component ─── */
+function FlipCard({ character, onClick }: { character: Character; onClick: () => void }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
   return (
     <motion.div
       layout
@@ -190,58 +214,124 @@ function CharacterCard({ character, onClick }: { character: Character; onClick: 
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      onClick={onClick}
-      className="group relative rounded-lg overflow-hidden bg-card border border-border hover:border-[#5ECFFF]/30 transition-all duration-300 cursor-pointer"
+      className="group relative cursor-pointer"
+      style={{ perspective: "1000px" }}
     >
-      {/* Image */}
-      <div className="relative aspect-[3/5] overflow-hidden bg-[#0E0E10]">
-        <img
-          src={character.imageUrl}
-          alt={character.name}
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
-        />
-        {/* Hover glow */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        {/* Category badge */}
-        <div className="absolute top-2 right-2">
-          <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-medium ${
-            character.category === "reference"
-              ? "bg-[#A87FE8]/20 text-[#A87FE8] border border-[#A87FE8]/30"
-              : "bg-[#5ECFFF]/20 text-[#5ECFFF] border border-[#5ECFFF]/30"
-          }`}>
-            {character.category === "reference" ? "REF" : "GEN"}
-          </span>
+      <div
+        className={`relative w-full transition-transform duration-700 ease-in-out`}
+        style={{
+          transformStyle: "preserve-3d",
+          transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
+        }}
+      >
+        {/* FRONT — Base Character Card */}
+        <div
+          className="relative rounded-lg overflow-hidden bg-card border border-border hover:border-[#5ECFFF]/30 transition-all duration-300"
+          style={{ backfaceVisibility: "hidden" }}
+          onClick={onClick}
+        >
+          <div className="relative aspect-[3/5] overflow-hidden bg-[#0E0E10]">
+            <img
+              src={character.imageUrl}
+              alt={character.name}
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            {/* Category badge */}
+            <div className="absolute top-2 right-2">
+              <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-medium ${
+                character.category === "reference"
+                  ? "bg-[#A87FE8]/20 text-[#A87FE8] border border-[#A87FE8]/30"
+                  : character.category === "adaptive"
+                  ? "bg-[#FFB347]/20 text-[#FFB347] border border-[#FFB347]/30"
+                  : "bg-[#5ECFFF]/20 text-[#5ECFFF] border border-[#5ECFFF]/30"
+              }`}>
+                {character.category === "reference" ? "OG" : character.category === "adaptive" ? "ADAPTIVE" : character.category.toUpperCase()}
+              </span>
+            </div>
+            {/* Flip button */}
+            <button
+              onClick={(e) => { e.stopPropagation(); setIsFlipped(true); }}
+              className="absolute top-2 left-2 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white/60 hover:text-[#5ECFFF] hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100"
+              title="Flip card"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+            {/* Skin tone chip */}
+            <div className="absolute bottom-2 left-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div
+                className="w-3 h-3 rounded-full border border-white/30"
+                style={{ backgroundColor: character.skinToneHex }}
+              />
+              <span className="font-mono text-[10px] text-white/80">{character.skinTone}</span>
+            </div>
+          </div>
+          <div className="p-3 space-y-1">
+            <h3 className="font-display font-bold text-sm text-foreground truncate">{character.name}</h3>
+            <p className="font-mono text-[10px] text-[#5ECFFF] uppercase tracking-wider">{character.activity}</p>
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+              <span>{character.age}yo</span>
+              <span className="text-border">·</span>
+              <span>{character.genderExpression}</span>
+              <span className="text-border">·</span>
+              <span>{character.build.split(",")[0]}</span>
+            </div>
+          </div>
         </div>
-        {/* Skin tone chip */}
-        <div className="absolute bottom-2 left-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div
-            className="w-3 h-3 rounded-full border border-white/30"
-            style={{ backgroundColor: character.skinToneHex }}
-          />
-          <span className="font-mono text-[10px] text-white/80">{character.skinTone}</span>
-        </div>
-      </div>
 
-      {/* Info */}
-      <div className="p-3 space-y-1.5">
-        <h3 className="font-display font-bold text-sm text-foreground truncate">{character.name}</h3>
-        <p className="font-mono text-[10px] text-[#5ECFFF] uppercase tracking-wider">{character.archetype}</p>
-        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <span>{character.age}yo</span>
-          <span className="text-border">·</span>
-          <span>{character.genderExpression}</span>
-          <span className="text-border">·</span>
-          <span>{character.build.split(",")[0]}</span>
+        {/* BACK — Flip Card (Action/Scene) */}
+        <div
+          className="absolute inset-0 rounded-lg overflow-hidden bg-card border border-[#A87FE8]/30 transition-all duration-300"
+          style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+          onClick={(e) => { e.stopPropagation(); setIsFlipped(false); }}
+        >
+          <div className="relative aspect-[3/5] overflow-hidden bg-[#0E0E10]">
+            <img
+              src={character.flipUrl}
+              alt={`${character.name} — ${character.flipLabel}`}
+              className="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            {/* Flip back button */}
+            <button
+              onClick={(e) => { e.stopPropagation(); setIsFlipped(false); }}
+              className="absolute top-2 left-2 w-7 h-7 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-[#A87FE8] hover:text-white hover:bg-black/70 transition-all"
+              title="Flip back"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+            {/* Flip label badge */}
+            <div className="absolute top-2 right-2">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[#A87FE8]/20 text-[#A87FE8] border border-[#A87FE8]/30">
+                FLIP
+              </span>
+            </div>
+            {/* Setting tag */}
+            <div className="absolute bottom-2 left-2 flex items-center gap-1.5">
+              <MapPin className="w-3 h-3 text-[#A87FE8]" />
+              <span className="font-mono text-[10px] text-white/80">{character.setting}</span>
+            </div>
+          </div>
+          <div className="p-3 space-y-1">
+            <h3 className="font-display font-bold text-sm text-foreground truncate">{character.flipLabel}</h3>
+            <p className="font-mono text-[10px] text-[#A87FE8] uppercase tracking-wider">{character.name}</p>
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+              <Dumbbell className="w-3 h-3" />
+              <span>{character.movement}</span>
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>
   );
 }
 
-// ─── Character Detail Modal ───
+/* ─── Character Detail Modal ─── */
 function CharacterDetail({ character, onClose }: { character: Character; onClose: () => void }) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [showFlip, setShowFlip] = useState(false);
 
   const handleCopy = (text: string, field: string) => {
     copyToClipboard(text);
@@ -257,10 +347,8 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       onClick={onClose}
     >
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
 
-      {/* Modal */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -269,7 +357,6 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl bg-card border border-border shadow-2xl"
       >
-        {/* Close button */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white/70 hover:text-white transition-colors"
@@ -278,17 +365,36 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
         </button>
 
         <div className="grid md:grid-cols-2 gap-0">
-          {/* Image */}
+          {/* Image with flip toggle */}
           <div className="relative bg-[#0A0A0C] flex items-center justify-center p-8">
             <div className="absolute inset-0 pointer-events-none">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-[#5ECFFF] opacity-[0.06] blur-[80px]" />
               <div className="absolute bottom-0 right-0 w-[200px] h-[200px] rounded-full bg-[#A87FE8] opacity-[0.06] blur-[60px]" />
             </div>
             <img
-              src={character.imageUrl}
+              src={showFlip ? character.flipUrl : character.imageUrl}
               alt={character.name}
-              className="relative z-10 max-h-[70vh] object-contain"
+              className="relative z-10 max-h-[70vh] object-contain transition-all duration-500"
             />
+            {/* Toggle base/flip */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 p-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/10">
+              <button
+                onClick={() => setShowFlip(false)}
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                  !showFlip ? "bg-[#5ECFFF]/20 text-[#5ECFFF]" : "text-white/50 hover:text-white/80"
+                }`}
+              >
+                Base
+              </button>
+              <button
+                onClick={() => setShowFlip(true)}
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                  showFlip ? "bg-[#A87FE8]/20 text-[#A87FE8]" : "text-white/50 hover:text-white/80"
+                }`}
+              >
+                {character.flipLabel}
+              </button>
+            </div>
           </div>
 
           {/* Details */}
@@ -297,9 +403,11 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
               <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-medium mb-2 ${
                 character.category === "reference"
                   ? "bg-[#A87FE8]/20 text-[#A87FE8]"
+                  : character.category === "adaptive"
+                  ? "bg-[#FFB347]/20 text-[#FFB347]"
                   : "bg-[#5ECFFF]/20 text-[#5ECFFF]"
               }`}>
-                {character.category === "reference" ? "REFERENCE" : "GENERATED"}
+                {character.category === "reference" ? "OG CHARACTER" : character.category === "adaptive" ? "ADAPTIVE ATHLETICS" : character.category.toUpperCase()}
               </span>
               <h2 className="font-display font-extrabold text-2xl text-foreground">{character.name}</h2>
               <p className="font-mono text-xs text-[#5ECFFF] uppercase tracking-wider mt-1">{character.archetype}</p>
@@ -312,8 +420,9 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
                 ["Build", character.build],
                 ["Gender", character.genderExpression],
                 ["Skin Tone", character.skinTone],
-                ["Outfit", character.outfit],
-                ["Pose", character.pose],
+                ["Activity", character.activity],
+                ["Movement", character.movement],
+                ["Setting", character.setting],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-start gap-3 py-1.5 border-b border-border/50">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground w-20 shrink-0 pt-0.5">{label}</span>
@@ -352,48 +461,27 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
               ))}
             </div>
 
-            {/* Key Features */}
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Key Features</p>
-              <div className="flex flex-wrap gap-1.5">
-                {character.keyFeatures.map((f) => (
-                  <span
-                    key={f}
-                    className="px-2.5 py-1 rounded-md text-xs bg-[#5ECFFF]/10 text-[#5ECFFF] border border-[#5ECFFF]/20"
-                  >
-                    {f}
-                  </span>
-                ))}
-              </div>
+            {/* Downloads */}
+            <div className="flex gap-2">
+              <a
+                href={character.imageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white/10 text-foreground text-sm font-medium hover:bg-white/15 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Base Card
+              </a>
+              <a
+                href={character.flipUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#A87FE8]/10 text-[#A87FE8] text-sm font-medium hover:bg-[#A87FE8]/20 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Flip Card
+              </a>
             </div>
-
-            {/* Prompt */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Generation Prompt</p>
-                <button
-                  onClick={() => handleCopy(character.prompt, "prompt")}
-                  className="flex items-center gap-1 text-xs text-muted-foreground hover:text-[#5ECFFF] transition-colors"
-                >
-                  {copiedField === "prompt" ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  {copiedField === "prompt" ? "Copied" : "Copy"}
-                </button>
-              </div>
-              <div className="p-3 rounded-lg bg-black/30 border border-border">
-                <p className="font-mono text-[11px] text-muted-foreground leading-relaxed">{character.prompt}</p>
-              </div>
-            </div>
-
-            {/* Download */}
-            <a
-              href={character.imageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white/10 text-foreground text-sm font-medium hover:bg-white/15 transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              Open Full Resolution
-            </a>
           </div>
         </div>
       </motion.div>
@@ -401,36 +489,26 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
   );
 }
 
-// ─── Character Roster Section ───
+/* ─── Character Roster Section ─── */
 function RosterSection() {
   const [selectedChar, setSelectedChar] = useState<Character | null>(null);
-  const [filter, setFilter] = useState<string>("all");
+  const [activityFilter, setActivityFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAllActivities, setShowAllActivities] = useState(false);
+
+  const topActivities = ["All", "Adaptive Athletics", "Calisthenics", "Parkour", "Climbing", "Flow Arts", "Hiking", "Yoga", "Running", "Breakdancing"];
+  const displayActivities = showAllActivities ? activities : topActivities;
 
   const filteredCharacters = characters.filter((c) => {
-    const matchesFilter =
-      filter === "all" ||
-      (filter === "reference" && c.category === "reference") ||
-      (filter === "generated" && c.category === "generated") ||
-      c.tags.includes(filter) ||
-      c.skinTone.toLowerCase() === filter.toLowerCase() ||
-      c.genderExpression.toLowerCase() === filter.toLowerCase();
+    const matchesActivity = activityFilter === "All" || c.activity === activityFilter || (activityFilter === "Adaptive Athletics" && c.category === "adaptive");
     const matchesSearch =
       !searchQuery ||
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.activity.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.archetype.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.tags.some((t) => t.includes(searchQuery.toLowerCase()));
-    return matchesFilter && matchesSearch;
+    return matchesActivity && matchesSearch;
   });
-
-  const filterOptions = [
-    { value: "all", label: "All Characters" },
-    { value: "reference", label: "Reference" },
-    { value: "generated", label: "Generated" },
-    { value: "masculine", label: "Masculine" },
-    { value: "feminine", label: "Feminine" },
-    { value: "inclusive", label: "Inclusive" },
-  ];
 
   return (
     <section id="roster" className="py-24 relative">
@@ -447,39 +525,48 @@ function RosterSection() {
         >
           <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-3">Character Roster</p>
           <h2 className="font-display font-extrabold text-4xl text-foreground mb-4">
-            The Full Lineup
+            The Full Lineup — {characters.length} Characters
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            Every body type, every expression, every story. Click any character to see full specs, skin tone data, and the generation prompt.
+            Every body type, every expression, every movement discipline. Click any card to see full specs.
+            Hover and hit the flip icon to reveal their action shot.
           </p>
         </motion.div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center gap-3 mb-8">
-          <div className="relative flex-1 max-w-xs">
+        <div className="flex flex-col gap-4 mb-8">
+          <div className="relative max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search characters..."
+              placeholder="Search characters, activities..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-4 py-2 rounded-md bg-white/5 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#5ECFFF]/40 transition-colors"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {filterOptions.map((opt) => (
+            {displayActivities.map((act) => (
               <button
-                key={opt.value}
-                onClick={() => setFilter(opt.value)}
+                key={act}
+                onClick={() => setActivityFilter(act)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${
-                  filter === opt.value
+                  activityFilter === act
                     ? "bg-[#5ECFFF]/15 text-[#5ECFFF] border border-[#5ECFFF]/30"
                     : "bg-white/5 text-muted-foreground border border-border hover:text-foreground hover:bg-white/10"
                 }`}
               >
-                {opt.label}
+                {act}
               </button>
             ))}
+            {!showAllActivities && (
+              <button
+                onClick={() => setShowAllActivities(true)}
+                className="px-3 py-1.5 rounded-md text-xs font-medium bg-white/5 text-[#A87FE8] border border-[#A87FE8]/20 hover:bg-[#A87FE8]/10 transition-all"
+              >
+                +{activities.length - topActivities.length} more
+              </button>
+            )}
           </div>
         </div>
 
@@ -487,7 +574,7 @@ function RosterSection() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           <AnimatePresence mode="popLayout">
             {filteredCharacters.map((char) => (
-              <CharacterCard
+              <FlipCard
                 key={char.id}
                 character={char}
                 onClick={() => setSelectedChar(char)}
@@ -501,9 +588,15 @@ function RosterSection() {
             <p className="text-muted-foreground">No characters match your filter.</p>
           </div>
         )}
+
+        <div className="mt-8 text-center">
+          <p className="font-mono text-xs text-muted-foreground">
+            Showing {filteredCharacters.length} of {characters.length} characters
+            {activityFilter !== "All" && ` · Filtered by ${activityFilter}`}
+          </p>
+        </div>
       </div>
 
-      {/* Detail Modal */}
       <AnimatePresence>
         {selectedChar && (
           <CharacterDetail character={selectedChar} onClose={() => setSelectedChar(null)} />
@@ -513,7 +606,63 @@ function RosterSection() {
   );
 }
 
-// ─── Color Palette Section ───
+/* ─── California Scenes Section ─── */
+function ScenesSection() {
+  return (
+    <section id="scenes" className="py-24 relative">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#A87FE8]/20 to-transparent" />
+      </div>
+
+      <div className="container">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-12"
+        >
+          <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#A87FE8] mb-3">California Scenes</p>
+          <h2 className="font-display font-extrabold text-4xl text-foreground mb-4">
+            You Live Super
+          </h2>
+          <p className="text-muted-foreground max-w-lg">
+            From Venice Beach rings to Half Moon Bay handstands, Mammoth snowboarding to Laguna yoga —
+            the superhero level of life we can all live. California athletics and fitness lifestyles.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {sceneCards.map((scene, i) => (
+            <motion.div
+              key={scene.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.04 }}
+              className="group relative rounded-lg overflow-hidden aspect-[3/4] cursor-pointer"
+            >
+              <img
+                src={scene.url}
+                alt={scene.label}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-3">
+                <p className="font-display font-bold text-sm text-white">{scene.label}</p>
+                <p className="font-mono text-[10px] text-[#A87FE8] uppercase tracking-wider">{scene.activity}</p>
+              </div>
+              {/* Glow on hover */}
+              <div className="absolute -inset-1 rounded-lg bg-gradient-to-br from-[#A87FE8]/0 to-[#5ECFFF]/0 group-hover:from-[#A87FE8]/20 group-hover:to-[#5ECFFF]/20 transition-all duration-500 -z-10 blur-xl" />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Color Palette Section ─── */
 function PaletteSection() {
   const [copiedColor, setCopiedColor] = useState<string | null>(null);
 
@@ -541,7 +690,8 @@ function PaletteSection() {
             Palette & Skin Tones
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            The Moveseum palette is built on desaturated, cool-shifted tones — characters have gray-blue skin rather than naturalistic tones, giving a "living statue" museum-exhibit feel.
+            Desaturated, cool-shifted tones — characters have gray-blue skin rather than naturalistic tones,
+            giving a "living statue" museum-exhibit feel.
           </p>
         </motion.div>
 
@@ -558,10 +708,7 @@ function PaletteSection() {
                 transition={{ delay: i * 0.05 }}
                 className="group"
               >
-                <button
-                  onClick={() => handleCopy(tone.hex)}
-                  className="w-full text-left"
-                >
+                <button onClick={() => handleCopy(tone.hex)} className="w-full text-left">
                   <div
                     className="aspect-square rounded-lg mb-3 border border-white/10 group-hover:border-[#5ECFFF]/30 transition-all duration-300 relative overflow-hidden"
                     style={{ backgroundColor: tone.hex }}
@@ -628,7 +775,7 @@ function PaletteSection() {
                 <div className="w-16 h-16 rounded-lg mb-4" style={{ backgroundColor: "#5ECFFF", boxShadow: "0 0 30px rgba(94,207,255,0.4)" }} />
                 <h4 className="font-display font-bold text-lg text-foreground">Neural Cyan</h4>
                 <p className="font-mono text-xs text-[#5ECFFF] mb-2">#5ECFFF</p>
-                <p className="text-sm text-muted-foreground">Primary energy accent. Used for active neural lines, UI highlights, and interactive states. Represents kinetic power and connectivity.</p>
+                <p className="text-sm text-muted-foreground">Primary energy accent. Kinetic power and connectivity.</p>
               </div>
             </div>
             <div className="relative p-6 rounded-xl border border-[#A87FE8]/20 bg-[#A87FE8]/[0.03] overflow-hidden">
@@ -637,7 +784,7 @@ function PaletteSection() {
                 <div className="w-16 h-16 rounded-lg mb-4" style={{ backgroundColor: "#A87FE8", boxShadow: "0 0 30px rgba(168,127,232,0.4)" }} />
                 <h4 className="font-display font-bold text-lg text-foreground">Neural Purple</h4>
                 <p className="font-mono text-xs text-[#A87FE8] mb-2">#A87FE8</p>
-                <p className="text-sm text-muted-foreground">Secondary energy accent. Used for deeper neural pathways, hover states, and secondary highlights. Represents inner potential and depth.</p>
+                <p className="text-sm text-muted-foreground">Secondary energy accent. Inner potential and depth.</p>
               </div>
             </div>
           </div>
@@ -647,7 +794,7 @@ function PaletteSection() {
   );
 }
 
-// ─── Style Guide Section ───
+/* ─── Style Guide Section ─── */
 function StyleGuideSection() {
   return (
     <section id="style" className="py-24 relative">
@@ -672,103 +819,93 @@ function StyleGuideSection() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Art Style */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="p-6 rounded-xl bg-white/[0.02] border border-border"
-          >
-            <h3 className="font-display font-bold text-lg text-foreground mb-4">Rendering Technique</h3>
-            <ul className="space-y-3">
-              {[
+          {[
+            {
+              title: "Rendering Technique",
+              color: "#5ECFFF",
+              items: [
                 "Cel-shaded digital illustration with clean, defined outlines",
                 "Bold black line work with consistent stroke weight",
                 "Flat color fills with minimal gradient shading (shadow planes only)",
                 "Comic-book / graphic-novel influenced proportions",
-                "Neutral gallery gray background (#C8C8C8)",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#5ECFFF] mt-1.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Neural Energy */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="p-6 rounded-xl bg-white/[0.02] border border-border"
-          >
-            <h3 className="font-display font-bold text-lg text-foreground mb-4">Neural Energy Lines</h3>
-            <ul className="space-y-3">
-              {[
+                "Neutral gallery gray background (#C8C8C8) for base cards",
+              ],
+            },
+            {
+              title: "Neural Energy Lines",
+              color: "#A87FE8",
+              items: [
                 "Subtle glowing blue (#5ECFFF) and purple (#A87FE8) lines beneath skin surface",
                 "Concentrated at joints: neck, shoulders, forearms, knees",
                 "Suggest inner kinetic power and neural connectivity",
                 "Soft white glow halo around the brightest nodes",
                 "The brand's signature sci-fi element — never omit",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#A87FE8] mt-1.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Clothing */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="p-6 rounded-xl bg-white/[0.02] border border-border"
-          >
-            <h3 className="font-display font-bold text-lg text-foreground mb-4">Clothing & Styling</h3>
-            <ul className="space-y-3">
-              {[
+              ],
+            },
+            {
+              title: "Clothing & Styling",
+              color: "#5ECFFF",
+              items: [
                 "Urban streetwear meets athletic wear aesthetic",
                 "Tank tops, joggers, cargo shorts, sports bras, leggings",
                 "Sneaker culture: Jordans, runners, combat boots",
                 "Accessories: snapback caps, ski masks, gold hoops, glasses",
-                "Palette: black, olive/army green, charcoal, navy, earth tones",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#5ECFFF] mt-1.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Body Diversity */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="p-6 rounded-xl bg-white/[0.02] border border-border"
-          >
-            <h3 className="font-display font-bold text-lg text-foreground mb-4">Body Diversity Mandate</h3>
-            <ul className="space-y-3">
-              {[
+                'Tattoo rule: any text reads "Cali" (cali-sthenics)',
+              ],
+            },
+            {
+              title: "Body & Anatomy Rules",
+              color: "#A87FE8",
+              items: [
                 "Range: slim/lanky, average, muscular, plus-size, petite, curvy, pregnant",
-                "Ages: 20s through 60s represented",
+                "Ages: 12 through 68+ represented",
                 "Gender: masculine, feminine, androgynous, non-binary",
-                "Inclusive: prosthetics, vitiligo, hijab, natural hair textures",
+                "Anatomy: 2 legs, 2 arms, correct digits — unless adaptive character",
                 "Every body is an athlete — no hierarchy of fitness",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#A87FE8] mt-1.5 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+              ],
+            },
+            {
+              title: "Movement Disciplines",
+              color: "#5ECFFF",
+              items: [
+                "Street workout, parkour, climbing, hiking, longboarding",
+                "Flow arts, flowrope, poi, bo staff, capoeira",
+                "Weighted calisthenics over weightlifting (less than 15% kettlebell)",
+                "Breakdancing, modern dance, tricking, slacklining",
+                "Swimming, mountain biking, trail running, snowboarding, paddleboarding",
+              ],
+            },
+            {
+              title: "California Settings",
+              color: "#A87FE8",
+              items: [
+                "West coast golden hour lighting in action shots",
+                "Venice Beach, Laguna Beach, Half Moon Bay, Santa Monica",
+                "Indoor rock walls, breakdance studios, park bars",
+                "Coastal trails, mountain ridges, urban rooftops",
+                "Making life superhuman — showing cool stuff within reach",
+              ],
+            },
+          ].map((section, idx) => (
+            <motion.div
+              key={section.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.05 }}
+              className="p-6 rounded-xl bg-white/[0.02] border border-border"
+            >
+              <h3 className="font-display font-bold text-lg text-foreground mb-4">{section.title}</h3>
+              <ul className="space-y-3">
+                {section.items.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: section.color }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
 
         {/* Prompt Architecture */}
@@ -810,72 +947,22 @@ function StyleGuideSection() {
   );
 }
 
-// ─── Prompt Library Section ───
+/* ─── Prompt Library Section ─── */
 function PromptLibrarySection() {
   const [copiedPrompt, setCopiedPrompt] = useState<number | null>(null);
   const [expandedPrompt, setExpandedPrompt] = useState<number | null>(null);
 
   const prompts = [
-    {
-      id: 1,
-      title: "The Curvy/Athletic Femme",
-      archetype: "Flow & Core",
-      prompt: `Full body character design of a curvy athletic calisthenics athlete with warm taupe-gray Dusk-toned skin. 30 years old, feminine build, strong legs, pear-shaped with a soft but highly capable core. Subtle glowing blue and purple neural energy lines visible beneath her skin surface at her neck, shoulders, and forearms. Wearing high-waisted olive green leggings and a cropped black sports bra. Thick natural afro hair, small gold hoop earrings. Standing in a confident relaxed athletic stance, one hand on hip. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 2,
-      title: "The Plus-Size / Powerful Canvas Masculine",
-      archetype: "Raw Strength",
-      prompt: `Full body character design of a fuller-figure, heavy-build calisthenics athlete with deep charcoal Shadow-toned skin. 35 years old, masculine build, broad, solid, and plus-size with immense absolute strength. Subtle glowing blue and purple neural energy lines pulse powerfully beneath his skin surface at his thick forearms and neck. Wearing an oversized vintage graphic cutoff tee and baggy black sweatpants. Clean shaved head with a neat beard. He is adjusting a wrist wrap, looking determined. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 3,
-      title: "The Slim/Lanky Androgynous Youth",
-      archetype: "Speed & Agility",
-      prompt: `Full body character design of a very tall, slim, and lanky calisthenics athlete with pale blue-gray Mist-toned skin. 22 years old, androgynous build, long wiry limbs. Subtle glowing blue and purple neural energy lines are visible beneath the skin, intertwined with intricate minimalist line-art tattoos on their arms. Wearing baggy sweat shorts and an oversized breathable tank top. Short curly fade haircut, multiple ear piercings. Standing in a dynamic, ready-to-jump stance. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 4,
-      title: "The Mature Fuller Femme",
-      archetype: "50+ Wisdom & Balance",
-      prompt: `Full body character design of a mature, fuller-figure calisthenics athlete with soft lavender-gray Dawn-toned skin. 62 years old, feminine build, carrying natural weight with dignified strength. Natural age indicators include subtle crepe skin at the elbows and silver-white hair pulled into a high bun. Subtle glowing blue and purple neural energy lines pulse gently beneath her skin, showing energy doesn't age. Wearing a bright yellow athletic headwrap, a loose long-sleeve athletic top, and comfortable joggers. Smiling warmly, holding a wooden balance pole. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 5,
-      title: "The Lean Athletic Amputee",
-      archetype: "Adaptive Power",
-      prompt: `Full body character design of a lean, compact athletic calisthenics athlete with soft terracotta Ember-toned skin. 28 years old, masculine build. His left arm from the elbow down is a sleek, high-tech carbon-fiber athletic prosthetic. Subtle glowing blue and purple neural energy lines flow beneath his skin surface and visually connect to the socket of his prosthetic arm. Wearing dark athletic shorts and no shirt, showing a highly defined core. Hair in short neat twists. Standing confidently, chalking his remaining hand. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 6,
-      title: "The Average Build Non-Binary Athlete",
-      archetype: "Foundation",
-      prompt: `Full body character design of an average, proportional build calisthenics athlete with medium-dark Slate gray skin. 32 years old, non-binary expression. Subtle glowing blue and purple neural energy lines are visible beneath their skin surface at the neck and forearms. They have striking vitiligo patterns that appear as lighter gray patches on the Slate skin. Wearing a neutral earth-toned matching sweat set (joggers and crewneck pushed up at the sleeves). Buzzcut hair, stylish reading glasses. Standing in a grounded, perfectly balanced A-pose. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 7,
-      title: "The Modest/Covered Athlete",
-      archetype: "Inclusivity",
-      prompt: `Full body character design of an average build calisthenics athlete with warm taupe-gray Dusk-toned skin visible on her face and hands. 26 years old, feminine expression. Wearing a sleek, athletic sports hijab in black, a long-sleeve moisture-wicking athletic top, and loose training pants. Subtle glowing blue and purple neural energy lines are visible glowing faintly through the fabric of her sleeves and at her hands, suggesting immense inner kinetic power. Standing in a strong warrior stance. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 8,
-      title: "The Petite Mature Athlete",
-      archetype: "50+ Mobility",
-      prompt: `Full body character design of a petite, wiry mature calisthenics athlete with pale blue-gray Mist-toned skin. 58 years old, masculine build. Short stature but incredibly toned, with natural age indicators like wise crow's feet and silver hair neatly combed back. Subtle glowing blue and purple neural energy lines illuminate his joints, emphasizing deep mobility and joint health. Wearing vintage short running shorts and a tight white tank top. He is mid-stretch, demonstrating perfect flexibility. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 9,
-      title: "The Muscular Stocky Street Athlete",
-      archetype: "Heavy Metal Vibe",
-      prompt: `Full body character design of a broad-shouldered, thick-torso calisthenics athlete with deep charcoal Shadow-toned skin. 30 years old, masculine build. Subtle glowing blue and purple neural energy lines pulse vividly beneath his skin. Heavy alternative styling: long straight black hair past his shoulders, studded wrist cuffs, and heavy black combat boots instead of sneakers. Wearing dark cargo shorts and no shirt. Powerful, wide-legged stance. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
-    {
-      id: 10,
-      title: "The Pregnant/Postpartum Athlete",
-      archetype: "Body Journey",
-      prompt: `Full body character design of a pregnant calisthenics athlete with soft terracotta Ember-toned skin. 33 years old, feminine build, proudly displaying a third-trimester athletic belly. Subtle glowing blue and purple neural energy lines are visible beneath her skin surface, wrapping protectively around her core and shoulders. Wearing supportive maternity athletic leggings and a fitted sports tank. Hair in a messy topknot. Standing with hands resting gently on her hips, radiating strength and life. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw`,
-    },
+    { id: 1, title: "The Curvy/Athletic Femme", archetype: "Flow & Core", prompt: `Full body character design of a curvy athletic calisthenics athlete with warm taupe-gray Dusk-toned skin. 30 years old, feminine build, strong legs, pear-shaped with a soft but highly capable core. Subtle glowing blue and purple neural energy lines visible beneath her skin surface at her neck, shoulders, and forearms. Wearing high-waisted olive green leggings and a cropped black sports bra. Thick natural afro hair, small gold hoop earrings. Standing in a confident relaxed athletic stance, one hand on hip. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 2, title: "The Plus-Size Powerhouse", archetype: "Raw Strength", prompt: `Full body character design of a fuller-figure, heavy-build calisthenics athlete with deep charcoal Shadow-toned skin. 35 years old, masculine build, broad, solid, and plus-size with immense absolute strength. Subtle glowing blue and purple neural energy lines pulse powerfully beneath his skin surface at his thick forearms and neck. Wearing an oversized vintage graphic cutoff tee and baggy black sweatpants. Clean shaved head with a neat beard. He is adjusting a wrist wrap, looking determined. Crisp digital illustration with cel-shaded urban aesthetic, clean lines, inspiring inclusive fitness vibe. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 3, title: "The Slim/Lanky Androgynous Youth", archetype: "Speed & Agility", prompt: `Full body character design of a very tall, slim, and lanky calisthenics athlete with pale blue-gray Mist-toned skin. 22 years old, androgynous build, long wiry limbs. Subtle glowing blue and purple neural energy lines are visible beneath the skin, intertwined with intricate minimalist line-art tattoos on their arms. Wearing baggy sweat shorts and an oversized breathable tank top. Short curly fade haircut, multiple ear piercings. Standing in a dynamic, ready-to-jump stance. Crisp digital illustration with cel-shaded urban aesthetic, clean lines. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 4, title: "The Mature Fuller Femme", archetype: "Wisdom & Balance", prompt: `Full body character design of a mature, fuller-figure calisthenics athlete with soft lavender-gray Dawn-toned skin. 62 years old, feminine build, carrying natural weight with dignified strength. Silver-white hair pulled into a high bun. Subtle glowing blue and purple neural energy lines pulse gently beneath her skin. Wearing a bright yellow athletic headwrap, a loose long-sleeve athletic top, and comfortable joggers. Smiling warmly, holding a wooden balance pole. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 5, title: "The Lean Athletic Amputee", archetype: "Adaptive Power", prompt: `Full body character design of a lean, compact athletic calisthenics athlete with soft terracotta Ember-toned skin. 28 years old, masculine build. His left arm from the elbow down is a sleek, high-tech carbon-fiber athletic prosthetic. Subtle glowing blue and purple neural energy lines flow beneath his skin and connect to the socket of his prosthetic arm. Wearing dark athletic shorts and no shirt. Hair in short neat twists. Standing confidently, chalking his remaining hand. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 6, title: "The Non-Binary Athlete", archetype: "Foundation", prompt: `Full body character design of an average, proportional build calisthenics athlete with medium-dark Slate gray skin. 32 years old, non-binary expression. Subtle glowing blue and purple neural energy lines visible beneath their skin. Striking vitiligo patterns as lighter gray patches. Wearing a neutral earth-toned matching sweat set. Buzzcut hair, stylish reading glasses. Standing in a grounded, balanced A-pose. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 7, title: "The Modest/Covered Athlete", archetype: "Inclusivity", prompt: `Full body character design of an average build calisthenics athlete with warm taupe-gray Dusk-toned skin. 26 years old, feminine expression. Wearing a sleek athletic sports hijab in black, long-sleeve moisture-wicking top, and loose training pants. Neural energy lines glow faintly through fabric. Standing in a strong warrior stance. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 8, title: "The Petite Mature Athlete", archetype: "Mobility", prompt: `Full body character design of a petite, wiry mature calisthenics athlete with pale blue-gray Mist-toned skin. 58 years old, masculine build. Short stature but incredibly toned, silver hair neatly combed back. Neural energy lines illuminate his joints. Wearing vintage short running shorts and a tight white tank top. Mid-stretch, demonstrating perfect flexibility. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 9, title: "The Muscular Stocky Street Athlete", archetype: "Heavy Metal Vibe", prompt: `Full body character design of a broad-shouldered, thick-torso calisthenics athlete with deep charcoal Shadow-toned skin. 30 years old, masculine build. Neural energy lines pulse vividly. Long straight black hair past shoulders, studded wrist cuffs, heavy black combat boots. Wearing dark cargo shorts and no shirt. Powerful wide-legged stance. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
+    { id: 10, title: "The Pregnant/Postpartum Athlete", archetype: "Body Journey", prompt: `Full body character design of a pregnant calisthenics athlete with soft terracotta Ember-toned skin. 33 years old, feminine build, third-trimester athletic belly. Neural energy lines wrap protectively around her core and shoulders. Wearing supportive maternity athletic leggings and a fitted sports tank. Hair in a messy topknot. Standing with hands on hips, radiating strength and life. Crisp digital illustration with cel-shaded urban aesthetic. Neutral gallery gray background. NO TEXT anywhere. --ar 16:9 --style raw` },
   ];
 
   const handleCopy = (prompt: string, id: number) => {
@@ -902,7 +989,7 @@ function PromptLibrarySection() {
             Prompt Library
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            10 ready-to-paste prompts for AI image generation. Each is designed to produce a unique, diverse character within the Moveseum visual system.
+            10 ready-to-paste prompts for AI image generation. Each produces a unique, diverse character within the Moveseum visual system.
           </p>
         </motion.div>
 
@@ -916,7 +1003,6 @@ function PromptLibrarySection() {
               transition={{ delay: i * 0.03 }}
               className="rounded-lg border border-border bg-white/[0.02] overflow-hidden"
             >
-              {/* Header */}
               <button
                 onClick={() => setExpandedPrompt(expandedPrompt === p.id ? null : p.id)}
                 className="w-full flex items-center justify-between p-4 text-left hover:bg-white/[0.02] transition-colors"
@@ -933,7 +1019,6 @@ function PromptLibrarySection() {
                 <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${expandedPrompt === p.id ? "rotate-180" : ""}`} />
               </button>
 
-              {/* Expanded content */}
               <AnimatePresence>
                 {expandedPrompt === p.id && (
                   <motion.div
@@ -972,7 +1057,7 @@ function PromptLibrarySection() {
   );
 }
 
-// ─── Footer ───
+/* ─── Footer ─── */
 function Footer() {
   return (
     <footer className="py-12 border-t border-border">
@@ -984,8 +1069,8 @@ function Footer() {
             </div>
             <span className="font-display font-bold text-sm">MOVESEUM</span>
           </div>
-          <p className="text-xs text-muted-foreground">
-            Brand Kit Asset Library — Every body, every story, every movement.
+          <p className="text-xs text-muted-foreground text-center">
+            Brand Kit v2.0 — {characters.length} Characters · {sceneCards.length} CA Scenes · You Live Super
           </p>
         </div>
       </div>
@@ -993,7 +1078,7 @@ function Footer() {
   );
 }
 
-// ─── Main Page ───
+/* ─── Main Page ─── */
 export default function Home() {
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -1019,6 +1104,7 @@ export default function Home() {
       <NavBar activeSection={activeSection} />
       <HeroSection />
       <RosterSection />
+      <ScenesSection />
       <PaletteSection />
       <StyleGuideSection />
       <PromptLibrarySection />
