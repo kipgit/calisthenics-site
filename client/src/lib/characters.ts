@@ -19,6 +19,9 @@ export interface Character {
   imageUrl: string;
   flipUrl: string;
   flipLabel: string;
+  flip2Url?: string;
+  flip2Label?: string;
+  flip2Setting?: string;
   category: "reference" | "wave1" | "wave2" | "wave3" | "adaptive";
   tags: string[];
   activity: string;
@@ -36,6 +39,7 @@ export const characters: Character[] = [
     build: "Tall, lanky, slim", genderExpression: "Androgynous", skinTone: "Mist", skinToneHex: "#A8B0BC",
     movement: "Calisthenics", imageUrl: C+"1771205404255-mizhcfp4rjf_0eb7bc8b.png",
     flipUrl: C+"flip_slim_youth-NTLdsHyHHkWHZbW6GRgY3P.webp", flipLabel: "Rooftop Handstand",
+    flip2Url: C+"flip2_slim_youth_snowboard-7hgiHPwPuixLNTVNEXQeYq.webp", flip2Label: "Mammoth Snowboard", flip2Setting: "Mountain",
     category: "reference", tags: ["slim","young","androgynous","tattoos"], activity: "Calisthenics", setting: "Studio"
   },
   {
@@ -43,6 +47,7 @@ export const characters: Character[] = [
     build: "Muscular, broad", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
     movement: "Street Workout", imageUrl: C+"1771204638920-uab5dpffy2e(1)_ed1aa9f6.png",
     flipUrl: C+"flip_hood_faceless-5jqPogCXpYHWvLiBMuScHS.webp", flipLabel: "Weighted Dips",
+    flip2Url: C+"flip2_hood_faceless_paddleboard-BTJWXUesbRSFKTZHFZeaCc.webp", flip2Label: "Malibu Paddleboard", flip2Setting: "Ocean",
     category: "reference", tags: ["muscular","faceless","streetwear","iconic"], activity: "Street Workout", setting: "Urban"
   },
   {
@@ -57,6 +62,7 @@ export const characters: Character[] = [
     build: "Muscular mature", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
     movement: "Calisthenics", imageUrl: C+"1771205382062-nz46hzyhz2b_fbcf19d4.png",
     flipUrl: C+"flip_og_elder-5yJyFatxYv3BPpAkmD6isa.webp", flipLabel: "Park Handstand",
+    flip2Url: C+"flip2_og_elder_concert-DKJuiW5HLcdULHW8cxpWgD.webp", flip2Label: "Festival Vibes", flip2Setting: "Concert",
     category: "reference", tags: ["mature","muscular","elder","wisdom"], activity: "Calisthenics", setting: "Park"
   },
   {
@@ -64,6 +70,7 @@ export const characters: Character[] = [
     build: "Athletic, lean", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
     movement: "Parkour", imageUrl: C+"1771205345036-crm015l5iks_32007f0d.png",
     flipUrl: C+"flip_city_youth-3GBJ9ifP2zvjErKYc9kkiV.webp", flipLabel: "Rooftop Sprint",
+    flip2Url: C+"flip2_city_youth_snowboard-XuPJa4hoEWnpcAdbG8dihc.webp", flip2Label: "Sierra Snowboard", flip2Setting: "Mountain",
     category: "reference", tags: ["athletic","young","urban","cityscape"], activity: "Parkour", setting: "Rooftop"
   },
   {
@@ -71,6 +78,7 @@ export const characters: Character[] = [
     build: "Curvy athletic", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
     movement: "Flow Arts", imageUrl: C+"1771205361921-88k5743xy5e_d8faeb7f.png",
     flipUrl: C+"flip_fit_femme-h6AWfmFPdJ7WFEqszrfCmC.webp", flipLabel: "LinkedIn Portrait",
+    flip2Url: C+"flip2_fit_femme_concert-eQZpDUjuQzNgnGJrHg7XkH.webp", flip2Label: "Festival Dancing", flip2Setting: "Concert",
     category: "reference", tags: ["curvy","feminine","braids","athletic"], activity: "Flow Arts", setting: "Studio"
   },
   // ═══════════════════════════════════════════
@@ -81,6 +89,7 @@ export const characters: Character[] = [
     build: "Curvy, pear-shaped", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
     movement: "Calisthenics", imageUrl: C+"01_curvy_athletic_femme_7267edac.png",
     flipUrl: C+"flip_curvy_athletic-QoxNTcc4qMxsKciwp2vwSd.webp", flipLabel: "Yoga Session",
+    flip2Url: C+"flip2_curvy_athletic_paddleboard-gpJ4pSYeeBYnHjs8hc6JY9.webp", flip2Label: "Santa Barbara SUP", flip2Setting: "Ocean",
     category: "reference", tags: ["curvy","feminine","afro","inclusive"], activity: "Calisthenics", setting: "Studio"
   },
   {
@@ -88,6 +97,7 @@ export const characters: Character[] = [
     build: "Fuller-figure, broad", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
     movement: "Weighted Calisthenics", imageUrl: C+"02_plus_size_masculine_70223eca.png",
     flipUrl: C+"flip_plus_size-mnD4ansEF64HrSE9ystbSa.webp", flipLabel: "Bar Muscle-Up",
+    flip2Url: C+"flip2_plus_size_snowboard-HYJdhsWMssXRHVZJPFdoDz.webp", flip2Label: "Big Bear Snowboard", flip2Setting: "Mountain",
     category: "reference", tags: ["plus-size","masculine","strength","inclusive"], activity: "Weighted Calisthenics", setting: "Park"
   },
   {
@@ -95,6 +105,7 @@ export const characters: Character[] = [
     build: "Very tall, slim", genderExpression: "Androgynous", skinTone: "Mist", skinToneHex: "#A8B0BC",
     movement: "Parkour", imageUrl: C+"03_slim_androgynous_youth_3499a725.png",
     flipUrl: C+"flip_slim_andro-mgFpuKM7kU2GRdrY9awoMU.webp", flipLabel: "Wall Run",
+    flip2Url: C+"flip2_slim_andro_concert-MRvjxKNwuM87thZLZptQcZ.webp", flip2Label: "Festival Dancing", flip2Setting: "Concert",
     category: "reference", tags: ["slim","androgynous","tattoos","agile"], activity: "Parkour", setting: "Urban"
   },
   {
@@ -102,6 +113,7 @@ export const characters: Character[] = [
     build: "Fuller-figure", genderExpression: "Feminine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
     movement: "Balance", imageUrl: C+"04_mature_fuller_femme_8f4c5aa5.png",
     flipUrl: C+"flip_mature_femme-LFt764H858xV6pbAemmyhu.webp", flipLabel: "Tai Chi Garden",
+    flip2Url: C+"flip2_mature_femme_paddleboard-SUxB9GpQkp3q9CVndKFf9K.webp", flip2Label: "Laguna Beach SUP", flip2Setting: "Ocean",
     category: "reference", tags: ["mature","feminine","elder","balance"], activity: "Balance", setting: "Garden"
   },
   {
@@ -109,6 +121,7 @@ export const characters: Character[] = [
     build: "Lean, compact", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
     movement: "Calisthenics", imageUrl: C+"05_lean_amputee_e5bb94da.png",
     flipUrl: C+"flip_lean_amputee-4LnK6zmkSekeUkyq7hUHhE.webp", flipLabel: "Tech Innovator",
+    flip2Url: C+"flip2_lean_amputee_snowboard-TW7bGjaua9FD3Gom6mnirR.webp", flip2Label: "Mammoth Adaptive Snowboard", flip2Setting: "Mountain",
     category: "reference", tags: ["adaptive","masculine","prosthetic","inclusive"], activity: "Calisthenics", setting: "Studio"
   },
   {
@@ -116,6 +129,7 @@ export const characters: Character[] = [
     build: "Average, proportional", genderExpression: "Non-binary", skinTone: "Slate", skinToneHex: "#7A8494",
     movement: "Ground Flow", imageUrl: C+"06_nonbinary_athlete_8f9aeb54.png",
     flipUrl: C+"flip_nonbinary-XoKLMAutb8GEwoxBJkX5oZ.webp", flipLabel: "Park Handstand",
+    flip2Url: C+"flip2_nonbinary_concert-7PXfakw7Mp6MrPjZynkASB.webp", flip2Label: "Festival Dance Circle", flip2Setting: "Concert",
     category: "reference", tags: ["non-binary","average","vitiligo","inclusive"], activity: "Ground Flow", setting: "Park"
   },
   {
@@ -123,6 +137,7 @@ export const characters: Character[] = [
     build: "Average, athletic", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
     movement: "Calisthenics", imageUrl: C+"07_modest_covered_athlete_08394172.png",
     flipUrl: C+"flip_modest-R6ysXya6GLkcEXNvE8VyDG.webp", flipLabel: "Box Jump",
+    flip2Url: C+"flip2_modest_snowboard-fUKAeewVdCJSHDfSFaSnZs.webp", flip2Label: "Big Bear Snowboard", flip2Setting: "Mountain",
     category: "reference", tags: ["modest","feminine","hijab","inclusive"], activity: "Calisthenics", setting: "Gym"
   },
   {
@@ -130,6 +145,7 @@ export const characters: Character[] = [
     build: "Broad-shouldered", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
     movement: "Street Workout", imageUrl: C+"08_stocky_street_athlete_c4763d64.png",
     flipUrl: C+"flip_stocky_street-MzKGJYGzCxsnMrt6ZxhNFh.webp", flipLabel: "Garage Drums",
+    flip2Url: C+"flip2_stocky_street_concert-cP4vuku3bxmb6kZTuZVxbt.webp", flip2Label: "Rock Concert Vibes", flip2Setting: "Concert",
     category: "reference", tags: ["stocky","masculine","alternative","metal"], activity: "Street Workout", setting: "Urban"
   },
   {
@@ -137,6 +153,7 @@ export const characters: Character[] = [
     build: "Athletic, third-trimester", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
     movement: "Yoga", imageUrl: C+"09_pregnant_athlete_bec948dd.png",
     flipUrl: C+"flip_pregnant-jaFjdiBTXDQpLeLR2nySsz.webp", flipLabel: "Meditation",
+    flip2Url: C+"flip2_pregnant_beach_walk-hATFfuTfwcdttBZEa4cNyh.webp", flip2Label: "Malibu Beach Walk", flip2Setting: "Beach",
     category: "reference", tags: ["pregnant","feminine","maternal","inclusive"], activity: "Yoga", setting: "Home"
   },
   // ═══════════════════════════════════════════
@@ -147,6 +164,7 @@ export const characters: Character[] = [
     build: "Petite, athletic", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
     movement: "Parkour", imageUrl: C+"w1_01_mist_petite_parkour_base-3Rkm8bBqZUqLfyRMPpwRqS.webp",
     flipUrl: C+"w1_01_mist_petite_precisionjump-Ycx3vfcxkGUfZdnRxKYJvd.webp", flipLabel: "Precision Jump",
+    flip2Url: C+"flip2_parkour_girl_paddleboard-HLkHbe9AyRPME8W9TxZLZq.webp", flip2Label: "Half Moon Bay SUP", flip2Setting: "Ocean",
     category: "wave1", tags: ["petite","feminine","parkour","agile"], activity: "Parkour", setting: "Urban"
   },
   {
@@ -220,6 +238,7 @@ export const characters: Character[] = [
     build: "Average, athletic", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
     movement: "Handbalancing", imageUrl: C+"w2_01_shadow_avg_handstandwalk_base-9YzjRVJqVLqVJqxLWBGQJN.webp",
     flipUrl: C+"w2_01_shadow_avg_handstandwalk-Qf3nkuTJvBMjVLmgXfkKJb.webp", flipLabel: "Boardwalk Walk",
+    flip2Url: C+"flip2_handstand_walker_concert-kShLtpDYBLPvvFpQAX8EP3.webp", flip2Label: "Concert Handstand", flip2Setting: "Concert",
     category: "wave2", tags: ["average","masculine","handstand","balance"], activity: "Handbalancing", setting: "Boardwalk"
   },
   {
@@ -234,6 +253,7 @@ export const characters: Character[] = [
     build: "Lean, compact", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
     movement: "Breakdancing", imageUrl: C+"w2_03_ember_teen_breakdance_base-3Rkm8bBqZUqLfyRMPpwRqS.webp",
     flipUrl: C+"w2_03_ember_teen_headspin-8xfVRRqyQMJvJqgJVTJCQf.webp", flipLabel: "Headspin",
+    flip2Url: C+"flip2_breakdancer_paddleboard-aTmy3EpSFxsDWax49eLSyB.webp", flip2Label: "Lake Tahoe SUP", flip2Setting: "Lake",
     category: "wave2", tags: ["teen","masculine","breakdance","agile"], activity: "Breakdancing", setting: "Studio"
   },
   {
@@ -255,6 +275,7 @@ export const characters: Character[] = [
     build: "Compact, muscular", genderExpression: "Masculine", skinTone: "Mist", skinToneHex: "#A8B0BC",
     movement: "Gymnastics Rings", imageUrl: C+"w2_06_mist_gymnast_ironcross_base-dUaUWKxiNjQxhCRqnwuoXR.webp",
     flipUrl: C+"w2_06_mist_gymnast_ironcross-9YzjRVJqVLqVJqxLWBGQJN.webp", flipLabel: "Iron Cross",
+    flip2Url: C+"flip2_rings_specialist_snowboard-HAGSHaHaj9XWvoe43JbNUG.webp", flip2Label: "Sierra Snowboard", flip2Setting: "Mountain",
     category: "wave2", tags: ["compact","masculine","rings","strength"], activity: "Gymnastics Rings", setting: "Beach"
   },
   {
@@ -262,6 +283,7 @@ export const characters: Character[] = [
     build: "Curvy, strong", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
     movement: "Calisthenics", imageUrl: C+"w2_07_ember_curvy_humanflag_base-KfVCVJgJQbLqEEFfwJJHRE.webp",
     flipUrl: C+"w2_07_ember_curvy_humanflag-Yk8PgPjdPBYAaWJJqbHQVj.webp", flipLabel: "Beach Flag",
+    flip2Url: C+"flip2_human_flag_beach-SvWEmGXpyD2ta7Ddai7oRw.webp", flip2Label: "Santa Monica Beach Flag", flip2Setting: "Beach",
     category: "wave2", tags: ["curvy","feminine","humanflag","strength"], activity: "Calisthenics", setting: "Beach"
   },
   {
@@ -311,6 +333,7 @@ export const characters: Character[] = [
     build: "Average, flexible", genderExpression: "Non-binary", skinTone: "Slate", skinToneHex: "#7A8494",
     movement: "Ground Flow", imageUrl: C+"w2_14_slate_avg_groundflow_base-gqQSqmMHWaWbcfSBVjPnXG.webp",
     flipUrl: C+"w2_14_slate_avg_groundflow-2MKNwFnXnVVPNRdMPpWxKB.webp", flipLabel: "Forest Flow",
+    flip2Url: C+"flip2_ground_flow_concert-Rb8s7VUYaNRmw95nuabaPb.webp", flip2Label: "Festival Flow Circle", flip2Setting: "Concert",
     category: "wave2", tags: ["average","non-binary","groundflow","flow"], activity: "Ground Flow", setting: "Forest"
   },
   // ═══════════════════════════════════════════

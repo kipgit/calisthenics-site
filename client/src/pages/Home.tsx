@@ -131,7 +131,7 @@ function HeroSection() {
               </div>
               <div className="w-px h-8 bg-border" />
               <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-3xl text-foreground">{characters.length * 2}</span>
+                <span className="font-display font-bold text-3xl text-foreground">{characters.length * 2 + characters.filter(c => c.flip2Url).length}</span>
                 <span className="text-sm text-muted-foreground">Cards</span>
               </div>
               <div className="w-px h-8 bg-border" />
@@ -206,6 +206,11 @@ function HeroSection() {
 /* ─── Flip Card Component ─── */
 function FlipCard({ character, onClick }: { character: Character; onClick: () => void }) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [flipIndex, setFlipIndex] = useState(0); // 0 = flip1, 1 = flip2
+  const hasFlip2 = !!character.flip2Url;
+  const currentFlipUrl = flipIndex === 1 && hasFlip2 ? character.flip2Url! : character.flipUrl;
+  const currentFlipLabel = flipIndex === 1 && hasFlip2 ? character.flip2Label! : character.flipLabel;
+  const currentFlipSetting = flipIndex === 1 && hasFlip2 ? (character.flip2Setting || character.setting) : character.setting;
 
   return (
     <motion.div
@@ -288,8 +293,8 @@ function FlipCard({ character, onClick }: { character: Character; onClick: () =>
         >
           <div className="relative aspect-[3/5] overflow-hidden bg-[#0E0E10]">
             <img
-              src={character.flipUrl}
-              alt={`${character.name} — ${character.flipLabel}`}
+              src={currentFlipUrl}
+              alt={`${character.name} — ${currentFlipLabel}`}
               className="w-full h-full object-cover object-center"
               loading="lazy"
             />
@@ -302,20 +307,29 @@ function FlipCard({ character, onClick }: { character: Character; onClick: () =>
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
-            {/* Flip label badge */}
-            <div className="absolute top-2 right-2">
+            {/* Flip label badge + cycle button */}
+            <div className="absolute top-2 right-2 flex items-center gap-1">
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[#A87FE8]/20 text-[#A87FE8] border border-[#A87FE8]/30">
-                FLIP
+                {hasFlip2 ? `FLIP ${flipIndex + 1}/2` : "FLIP"}
               </span>
+              {hasFlip2 && (
+                <button
+                  onClick={(e) => { e.stopPropagation(); setFlipIndex(prev => prev === 0 ? 1 : 0); }}
+                  className="w-6 h-6 rounded-full bg-[#A87FE8]/20 backdrop-blur-sm flex items-center justify-center text-[#A87FE8] hover:bg-[#A87FE8]/40 transition-all border border-[#A87FE8]/30"
+                  title="Next flip"
+                >
+                  <ChevronDown className="w-3 h-3 -rotate-90" />
+                </button>
+              )}
             </div>
             {/* Setting tag */}
             <div className="absolute bottom-2 left-2 flex items-center gap-1.5">
               <MapPin className="w-3 h-3 text-[#A87FE8]" />
-              <span className="font-mono text-[10px] text-white/80">{character.setting}</span>
+              <span className="font-mono text-[10px] text-white/80">{currentFlipSetting}</span>
             </div>
           </div>
           <div className="p-3 space-y-1">
-            <h3 className="font-display font-bold text-sm text-foreground truncate">{character.flipLabel}</h3>
+            <h3 className="font-display font-bold text-sm text-foreground truncate">{currentFlipLabel}</h3>
             <p className="font-mono text-[10px] text-[#A87FE8] uppercase tracking-wider">{character.name}</p>
             <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
               <Dumbbell className="w-3 h-3" />
@@ -331,7 +345,10 @@ function FlipCard({ character, onClick }: { character: Character; onClick: () =>
 /* ─── Character Detail Modal ─── */
 function CharacterDetail({ character, onClose }: { character: Character; onClose: () => void }) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [showFlip, setShowFlip] = useState(false);
+  const [viewIndex, setViewIndex] = useState(0); // 0=base, 1=flip1, 2=flip2
+  const hasFlip2 = !!character.flip2Url;
+  const viewUrls = [character.imageUrl, character.flipUrl, ...(hasFlip2 ? [character.flip2Url!] : [])];
+  const viewLabels = ["Base", character.flipLabel, ...(hasFlip2 ? [character.flip2Label!] : [])];
 
   const handleCopy = (text: string, field: string) => {
     copyToClipboard(text);
@@ -372,28 +389,25 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
               <div className="absolute bottom-0 right-0 w-[200px] h-[200px] rounded-full bg-[#A87FE8] opacity-[0.06] blur-[60px]" />
             </div>
             <img
-              src={showFlip ? character.flipUrl : character.imageUrl}
+              src={viewUrls[viewIndex]}
               alt={character.name}
               className="relative z-10 max-h-[70vh] object-contain transition-all duration-500"
             />
-            {/* Toggle base/flip */}
+            {/* Toggle base/flip1/flip2 */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 p-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/10">
-              <button
-                onClick={() => setShowFlip(false)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                  !showFlip ? "bg-[#5ECFFF]/20 text-[#5ECFFF]" : "text-white/50 hover:text-white/80"
-                }`}
-              >
-                Base
-              </button>
-              <button
-                onClick={() => setShowFlip(true)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                  showFlip ? "bg-[#A87FE8]/20 text-[#A87FE8]" : "text-white/50 hover:text-white/80"
-                }`}
-              >
-                {character.flipLabel}
-              </button>
+              {viewLabels.map((label, i) => (
+                <button
+                  key={i}
+                  onClick={() => setViewIndex(i)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                    viewIndex === i
+                      ? i === 0 ? "bg-[#5ECFFF]/20 text-[#5ECFFF]" : "bg-[#A87FE8]/20 text-[#A87FE8]"
+                      : "text-white/50 hover:text-white/80"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -462,7 +476,7 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
             </div>
 
             {/* Downloads */}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <a
                 href={character.imageUrl}
                 target="_blank"
@@ -479,8 +493,19 @@ function CharacterDetail({ character, onClose }: { character: Character; onClose
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#A87FE8]/10 text-[#A87FE8] text-sm font-medium hover:bg-[#A87FE8]/20 transition-colors"
               >
                 <Download className="w-4 h-4" />
-                Flip Card
+                Flip 1
               </a>
+              {hasFlip2 && (
+                <a
+                  href={character.flip2Url!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFB347]/10 text-[#FFB347] text-sm font-medium hover:bg-[#FFB347]/20 transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  Flip 2
+                </a>
+              )}
             </div>
           </div>
         </div>
