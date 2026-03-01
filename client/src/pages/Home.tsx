@@ -1,8 +1,9 @@
 /*
- * Moveseum Brand Kit Asset Library — v2.0
+ * Cali-sthenics Character Universe — v3.0
  * Design: Neural Canvas — Bioluminescent Dark Gallery
- * Card-flip mechanic, 54+ characters, CA lifestyle activities
+ * Card-flip mechanic, 75+ characters, CA lifestyle activities
  * Tattoo rule: "Cali" only | Anatomy rule: 2 legs, 2 arms unless adaptive
+ * © 2026 Moveseum — moveseum.com
  */
 
 import { useState, useEffect } from "react";
@@ -63,6 +64,7 @@ function NavBar({ activeSection }: { activeSection: string }) {
     { id: "connections", label: "Crews", icon: Network },
     { id: "downloads", label: "Downloads", icon: Package },
     { id: "prompts", label: "Prompts", icon: FileText },
+    { id: "mission", label: "Mission", icon: Heart },
   ];
 
   return (
@@ -72,8 +74,8 @@ function NavBar({ activeSection }: { activeSection: string }) {
           <div className="w-8 h-8 rounded-sm bg-gradient-to-br from-[#5ECFFF] to-[#A87FE8] flex items-center justify-center">
             <Zap className="w-4 h-4 text-black" />
           </div>
-          <span className="font-display font-bold text-lg tracking-tight">MOVESEUM</span>
-          <span className="text-xs font-mono text-muted-foreground ml-1 hidden sm:inline">BRAND KIT v2.0</span>
+          <span className="font-display font-bold text-lg tracking-tight">CALI-STHENICS</span>
+          <span className="text-xs font-mono text-muted-foreground ml-1 hidden sm:inline">CHARACTER UNIVERSE</span>
         </div>
         <div className="hidden md:flex items-center gap-1">
           {sections.map((s) => (
@@ -116,10 +118,10 @@ function HeroSection() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-4">
-                Brand Asset Library v2.0 — California Athletics
+                A Transmedia Fitness Fiction Universe — Where Movement Mastery Is a Visible Superpower
               </p>
               <h1 className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
-                <span className="text-gradient-neural">Moveseum</span>
+                <span className="text-gradient-neural">Cali-sthenics</span>
                 <br />
                 <span className="text-foreground">Character</span>
                 <br />
@@ -133,8 +135,7 @@ function HeroSection() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg text-muted-foreground max-w-md leading-relaxed"
             >
-              A living museum of movement. Street workout, parkour, climbing, flow arts,
-              longboarding, calisthenics — every body, every story. You live super.
+              A world with internal logic, recurring characters, locations with history, and stories that happen over time. The real product inside the fictional frame is movement science. Every character's story leads to a training truth. You live super.
             </motion.p>
 
             <motion.div
@@ -265,12 +266,14 @@ function FlipCard({ character, onClick }: { character: Character; onClick: () =>
             <div className="absolute top-2 right-2">
               <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-medium ${
                 character.category === "reference"
-                  ? "bg-[#A87FE8]/20 text-[#A87FE8] border border-[#A87FE8]/30"
+                  ? "text-[#A87FE8] bg-[#A87FE8]/10 border-[#A87FE8]/30"
                   : character.category === "adaptive"
-                  ? "bg-[#FFB347]/20 text-[#FFB347] border border-[#FFB347]/30"
-                  : "bg-[#5ECFFF]/20 text-[#5ECFFF] border border-[#5ECFFF]/30"
+                  ? "text-amber-400 bg-amber-400/10 border-amber-400/30"
+                  : character.category === "iconic"
+                  ? "text-rose-400 bg-rose-400/10 border-rose-400/30"
+                  : "text-[#5ECFFF] bg-[#5ECFFF]/10 border-[#5ECFFF]/30"
               }`}>
-                {character.category === "reference" ? "OG" : character.category === "adaptive" ? "ADAPTIVE" : character.category.toUpperCase()}
+                {character.category === "reference" ? "OG" : character.category === "adaptive" ? "ADAPTIVE" : character.category === "iconic" ? "ICONIC" : character.category.toUpperCase()}
               </span>
             </div>
             {/* Flip button */}
@@ -857,7 +860,7 @@ function StyleGuideSection() {
             Style Guide
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            The definitive reference for maintaining visual consistency across all Moveseum character illustrations.
+            The definitive reference for maintaining visual consistency across all Cali-sthenics character illustrations.
           </p>
         </motion.div>
 
@@ -1032,7 +1035,7 @@ function PromptLibrarySection() {
             Prompt Library
           </h2>
           <p className="text-muted-foreground max-w-lg">
-            10 ready-to-paste prompts for AI image generation. Each produces a unique, diverse character within the Moveseum visual system.
+            10 ready-to-paste prompts for AI image generation. Each produces a unique, diverse character within the Cali-sthenics visual system.
           </p>
         </motion.div>
 
@@ -1287,7 +1290,7 @@ function ConnectionsSection() {
         {showMentorships && (
           <div className="space-y-4">
             <p className="text-muted-foreground text-sm mb-8 max-w-2xl">
-              Every great athlete had someone who believed in them first. These bonds shape the Moveseum universe — 
+              Every great athlete had someone who believed in them first. These bonds shape the Cali-sthenics universe — 
               wisdom passed down, skills shared, and the quiet understanding that we grow faster together.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1372,7 +1375,7 @@ function DownloadsSection() {
     {
       id: "all",
       title: "Complete Library",
-      description: "Every character, every card, every scene. The full Moveseum universe.",
+      description: "Every character, every card, every scene. The full Cali-sthenics universe.",
       filter: () => characters,
       count: characters.length,
       accent: "#5ECFFF",
@@ -1416,6 +1419,14 @@ function DownloadsSection() {
       filter: () => characters.filter(c => c.category === "adaptive"),
       count: characters.filter(c => c.category === "adaptive").length,
       accent: "#F59E0B",
+    },
+    {
+      id: "iconic",
+      title: "Iconic — Larger Than Life",
+      description: "The newest wave. Twin Latina ballers, Caltech DJ, postal runner, surfskater, tennis phenom — each HUGE against real CA landmarks.",
+      filter: () => characters.filter(c => c.category === "iconic"),
+      count: characters.filter(c => c.category === "iconic").length,
+      accent: "#F43F5E",
     },
   ];
 
@@ -1539,20 +1550,309 @@ function DownloadsSection() {
   );
 }
 
+/* ─── Mission Section — calisthenics.org ─── */
+function MissionSection() {
+  const glowStates = [
+    { name: "Flow Stasis", desc: "Glow is dim. Lines barely visible. Going through the motions.", color: "#5ECFFF", opacity: 0.2 },
+    { name: "Flickering", desc: "Glow pulses unevenly. Searching for connection. The effort is real.", color: "#5ECFFF", opacity: 0.4 },
+    { name: "Building", desc: "Momentum found. Entering flow. Lines brighten at the joints.", color: "#5ECFFF", opacity: 0.65 },
+    { name: "Full Sthenics", desc: "Complete luminosity. Fully present, fully capable, fully themselves.", color: "#A87FE8", opacity: 1 },
+    { name: "Sthenics Lost", desc: "Post-injury, post-doubt. Glow almost gone. The return arc begins.", color: "#A87FE8", opacity: 0.15 },
+  ];
+
+  return (
+    <section id="mission" className="py-24 relative">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#5ECFFF]/20 to-transparent" />
+        <div className="absolute top-1/3 left-1/3 w-[600px] h-[600px] rounded-full bg-[#5ECFFF] opacity-[0.03] blur-[150px]" />
+        <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] rounded-full bg-[#A87FE8] opacity-[0.04] blur-[120px]" />
+      </div>
+
+      <div className="container relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center mb-16"
+        >
+          <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-3">The Mission</p>
+          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-foreground mb-6">
+            Find the Champion Inside
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Cali-Sthenics is a fitness graphic novel universe set in California where movement mastery is a visible superpower, and every character's story leads to a training truth. The closest reference points: Marvel (world-building architecture) + Gorillaz (fiction as delivery mechanism) + Dragon Ball Z (power levels as visible, trainable, loseable).
+          </p>
+        </motion.div>
+
+        {/* What is Sthenics */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="rounded-2xl border border-[#5ECFFF]/20 bg-gradient-to-br from-[#5ECFFF]/5 to-transparent p-8 md:p-12 mb-12"
+        >
+          <div className="max-w-3xl">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground mb-4">
+              Sthenics — Flow State Made Visible
+            </h3>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              From Greek <em>sthenos</em> — strength, force, vitality. Already embedded inside the word 'calisthenics.' We excavated what was always there and made it stand alone. When a character is fully present in movement, their skin becomes luminous. The Neural Cyan and Neural Purple glow lines beneath the skin activate, intensify, and radiate. The glow is never decorative. It is always emotionally honest.
+            </p>
+            <div className="grid sm:grid-cols-5 gap-3">
+              {glowStates.map((state, i) => (
+                <motion.div
+                  key={state.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="rounded-lg border border-border bg-black/20 p-4 text-center"
+                >
+                  <div
+                    className="w-8 h-8 rounded-full mx-auto mb-3 border"
+                    style={{
+                      backgroundColor: state.color,
+                      opacity: state.opacity,
+                      borderColor: state.color,
+                      boxShadow: `0 0 ${state.opacity * 20}px ${state.color}${Math.round(state.opacity * 80).toString(16).padStart(2, '0')}`,
+                    }}
+                  />
+                  <p className="font-display font-bold text-xs text-foreground mb-1">{state.name}</p>
+                  <p className="text-[11px] text-muted-foreground leading-snug">{state.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Three Pillars */}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0 }}
+            className="rounded-xl border border-border bg-white/[0.02] p-8"
+          >
+            <div className="w-12 h-12 rounded-lg bg-[#5ECFFF]/10 flex items-center justify-center mb-4">
+              <Heart className="w-6 h-6 text-[#5ECFFF]" />
+            </div>
+            <h3 className="font-display font-bold text-xl text-foreground mb-3">Movement is Free</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              You don't need a gym membership or expensive equipment. A pull-up bar, a park, a sidewalk — that's your arena. Calisthenics meets you where you are, with what you have. The streets of California are the greatest gym on earth.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="rounded-xl border border-border bg-white/[0.02] p-8"
+          >
+            <div className="w-12 h-12 rounded-lg bg-[#A87FE8]/10 flex items-center justify-center mb-4">
+              <Users className="w-6 h-6 text-[#A87FE8]" />
+            </div>
+            <h3 className="font-display font-bold text-xl text-foreground mb-3">Community Over Competition</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              The community at <a href="https://calisthenics.org" target="_blank" rel="noopener noreferrer" className="text-[#5ECFFF] hover:underline font-medium">calisthenics.org</a> doesn't judge skin or looks. They help others based on humanity. A supportive community of people driven to move and to master their movement with fun and friends.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="rounded-xl border border-border bg-white/[0.02] p-8"
+          >
+            <div className="w-12 h-12 rounded-lg bg-rose-400/10 flex items-center justify-center mb-4">
+              <Zap className="w-6 h-6 text-rose-400" />
+            </div>
+            <h3 className="font-display font-bold text-xl text-foreground mb-3">Body Doubling</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Each episode contains a Body Double segment — real footage viewers train alongside. Nervous system co-regulation for neurodivergent practitioners who cannot start movement tasks alone. Sometimes you just need someone to ride with.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* The Six-Beat Story Structure */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="rounded-2xl border border-[#A87FE8]/20 bg-gradient-to-br from-[#A87FE8]/5 to-transparent p-8 md:p-12 mb-12"
+        >
+          <h3 className="font-display font-extrabold text-2xl text-foreground mb-6">
+            The Six-Beat Story Structure
+          </h3>
+          <p className="text-sm text-muted-foreground mb-6 max-w-2xl">
+            Every character scene — whether a full episode or a 90-second hook — follows this arc:
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { beat: "1", title: "Ordinary State", desc: "Character before the movement. Sthenics dim or flickering. Who are they today?" },
+              { beat: "2", title: "The Call", desc: "Something pulls them toward movement. Internal. A feeling remembered. A bar seen." },
+              { beat: "3", title: "Resistance", desc: "They try and fail, or hesitate. NEVER skip this. Skipping it is why most fitness content feels false." },
+              { beat: "4", title: "Micro-Breakthrough", desc: "Not mastery. One small thing works. Glow flickers on. The emotional peak of the hook." },
+              { beat: "5", title: "The Cut", desc: "Hard transition to real footage. Fiction ends. Reality begins. The bridge." },
+              { beat: "6", title: "Protocol", desc: "Real movement. Real progression. The training payoff that was earned by the story." },
+            ].map((item, i) => (
+              <motion.div
+                key={item.beat}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="rounded-lg border border-border bg-black/20 p-5"
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="font-mono text-xs font-bold text-[#A87FE8] bg-[#A87FE8]/10 px-2 py-0.5 rounded">
+                    Beat {item.beat}
+                  </span>
+                  <span className="font-display font-bold text-sm text-foreground">{item.title}</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* The Five-Property Network */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="rounded-2xl border border-border bg-white/[0.02] p-8 md:p-12 mb-12"
+        >
+          <h3 className="font-display font-extrabold text-2xl text-foreground mb-3">
+            The Five-Property Network
+          </h3>
+          <p className="text-sm text-muted-foreground mb-6 max-w-2xl">
+            Every image is a node in a five-property network. One image creates five network connections. This is why location specificity in Flip 2 images matters beyond aesthetics.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {[
+              { domain: "cali-sthenics.com", role: "The Universe", desc: "Character roster, California location map, episode pages", color: "#5ECFFF" },
+              { domain: "calisthenics.org", role: "Community", desc: "Circle.so community, Chrome Joint Method curriculum", color: "#A87FE8" },
+              { domain: "calisthenic.org", role: "Archive", desc: "Reference hub, OG2 progressions, movement taxonomy", color: "#5ECFFF" },
+              { domain: "moveseum.com", role: "Directory", desc: "74+ exercises organized by movement pattern", color: "#A87FE8" },
+              { domain: "YouTube", role: "Video Layer", desc: "Episodes use character panels as Hook scenes", color: "#5ECFFF" },
+            ].map((item, i) => (
+              <motion.div
+                key={item.domain}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="rounded-lg border border-border bg-black/20 p-4"
+              >
+                <div className="w-2 h-2 rounded-full mb-3" style={{ backgroundColor: item.color, boxShadow: `0 0 8px ${item.color}60` }} />
+                <p className="font-mono text-xs text-foreground font-bold mb-0.5">{item.domain}</p>
+                <p className="font-display text-xs font-semibold mb-1" style={{ color: item.color }}>{item.role}</p>
+                <p className="text-[11px] text-muted-foreground leading-snug">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="rounded-2xl border border-[#5ECFFF]/20 bg-gradient-to-br from-[#5ECFFF]/5 to-[#A87FE8]/5 p-8 md:p-12"
+        >
+          <div className="max-w-2xl mx-auto text-center">
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-foreground mb-4">
+              The Point of the Stories
+            </h3>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              Every character in this universe — from the wheelchair basketball player to the Caltech DJ, from the twin Latina ballers to the elder surfer with his headband — exists to help others find champions inside of themselves. These aren't fictional heroes. They're reflections of real people living extraordinary lives through movement.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              At <a href="https://calisthenics.org" target="_blank" rel="noopener noreferrer" className="text-[#5ECFFF] hover:underline font-medium">calisthenics.org</a>, we provide videos with guidance on calisthenics workouts and body doubling to help people get started and keep going. No judgment. No gatekeeping. Just movement, community, and the belief that everyone deserves to feel powerful in their own body.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <a
+                href="https://calisthenics.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-gradient-to-r from-[#5ECFFF] to-[#A87FE8] text-black font-bold text-sm hover:opacity-90 transition-opacity"
+              >
+                Join the Community
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://moveseum.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border border-border text-foreground font-bold text-sm hover:bg-white/5 transition-colors"
+              >
+                Explore Moveseum
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Footer ─── */
 function Footer() {
   return (
-    <footer className="py-12 border-t border-border">
+    <footer className="py-16 border-t border-border">
       <div className="container">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded-sm bg-gradient-to-br from-[#5ECFFF] to-[#A87FE8] flex items-center justify-center">
-              <Zap className="w-3 h-3 text-black" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-8 rounded-sm bg-gradient-to-br from-[#5ECFFF] to-[#A87FE8] flex items-center justify-center">
+                <Zap className="w-4 h-4 text-black" />
+              </div>
+              <span className="font-display font-bold text-lg">CALI-STHENICS</span>
             </div>
-            <span className="font-display font-bold text-sm">MOVESEUM</span>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A transmedia fitness fiction universe. Every character's story leads to a training truth.
+            </p>
           </div>
-          <p className="text-xs text-muted-foreground text-center">
-            Brand Kit v2.0 — {characters.length} Characters · {sceneCards.length} CA Scenes · You Live Super
+          <div>
+            <h4 className="font-display font-bold text-sm text-foreground mb-3">The Five-Property Network</h4>
+            <div className="space-y-2">
+              <a href="https://cali-sthenics.com" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-[#5ECFFF] transition-colors">cali-sthenics.com — The Universe</a>
+              <a href="https://calisthenics.org" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-[#5ECFFF] transition-colors">calisthenics.org — Community</a>
+              <a href="https://calisthenic.org" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-[#5ECFFF] transition-colors">calisthenic.org — Reference Archive</a>
+              <a href="https://moveseum.com" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-[#5ECFFF] transition-colors">moveseum.com — Exercise Directory</a>
+            </div>
+          </div>
+          <div>
+            <h4 className="font-display font-bold text-sm text-foreground mb-3">Universe Stats</h4>
+            <div className="space-y-2 text-sm text-muted-foreground">
+              <p>{characters.length} Characters</p>
+              <p>{characters.length * 2 + characters.filter(c => c.flip2Url).length} Individual Cards</p>
+              <p>{sceneCards.length} California Scenes</p>
+              <p>6 Skin Tones · 5 Glow States</p>
+            </div>
+          </div>
+          <div>
+            <h4 className="font-display font-bold text-sm text-foreground mb-3">The Ethos</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed italic">
+              "The superhero level of life is within reach. Not through superpowers — through movement, community, and the flow state that comes when your body and mind connect."
+            </p>
+          </div>
+        </div>
+        <div className="border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">
+            Every body. Every story. Every movement.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            © 2026{" "}
+            <a href="https://moveseum.com" target="_blank" rel="noopener noreferrer" className="text-[#5ECFFF] hover:underline">
+              Moveseum
+            </a>{" "}
+            — You Live Super
           </p>
         </div>
       </div>
@@ -1592,6 +1892,7 @@ export default function Home() {
       <ConnectionsSection />
       <DownloadsSection />
       <PromptLibrarySection />
+      <MissionSection />
       <Footer />
     </div>
   );

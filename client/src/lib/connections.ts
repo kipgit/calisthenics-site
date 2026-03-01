@@ -1,5 +1,5 @@
 /**
- * Moveseum Connections — Training Crews, Mentorships & Food Culture
+ * Cali-sthenics Connections — Training Crews, Mentorships & Food Culture
  * "Movement is free. Food should be accessible."
  */
 
@@ -56,7 +56,7 @@ export const trainingCrews: TrainingCrew[] = [
     vibe: "Chalk-dusted hands, tape on fingers. They beta-read each other's routes and celebrate every send like it's the first.",
     members: [
       "w1-02-tall-climber", "w2-02-plus-climber", "w3-14-urban-climber",
-      "adaptive-climber", "w3-01-rope-climber"
+      "adaptive-climber", "w3-01-rope-climber", "iconic-slackliner"
     ],
     food: [
       { name: "Onigiri", origin: "Japanese", price: "$2", note: "Rice balls from the Japanese market near the gym. Salmon or umeboshi. Pocket fuel." },
@@ -110,7 +110,7 @@ export const trainingCrews: TrainingCrew[] = [
     vibe: "5am starts. Headlamps on the trail. They chase sunrises and earn their views. The mountain is the teacher.",
     members: [
       "w1-07-hiker", "w2-09-ridge-hiker", "w3-17-trail-runner",
-      "w3-06-mountain-biker", "mature-fuller-femme"
+      "w3-06-mountain-biker", "mature-fuller-femme", "iconic-postal-runner", "iconic-asian-surfer"
     ],
     food: [
       { name: "Bean & Cheese Burrito", origin: "Mexican-American", price: "$2 homemade", note: "Meal prep Sunday. Wrapped in foil, eaten at the summit. The perfect trail food." },
@@ -128,7 +128,8 @@ export const trainingCrews: TrainingCrew[] = [
     vibe: "Sunset cruises down the strand. Music from a portable speaker. Dancing on wheels. The coast is their halfpipe.",
     members: [
       "w1-03-curvy-longboarder", "w2-10-longboard-dancer",
-      "w3-19-skate-cruiser", "w3-08-dance-fitness"
+      "w3-19-skate-cruiser", "w3-08-dance-fitness",
+      "iconic-skater-locs", "iconic-surfskater", "iconic-caltech-dj"
     ],
     food: [
       { name: "California Burrito", origin: "San Diego", price: "$8", note: "Carne asada, fries, guac, cheese. The post-cruise feast. Split with a friend if you're tight." },
@@ -200,13 +201,31 @@ export const trainingCrews: TrainingCrew[] = [
     vibe: "Chains clanking, chalk clouds, deep breaths. They don't talk much during sets. The weight speaks. Respect is earned in silence.",
     members: [
       "plus-size-masculine", "w1-06-weighted-dips", "w2-13-weighted-pullup",
-      "w2-06-rings-specialist", "hood-faceless", "hood-masked"
+      "w2-06-rings-specialist", "cali-faceless", "cali-masked", "cali-muscular", "cali-block"
     ],
     food: [
       { name: "Chicken & Rice", origin: "Halal Cart Style", price: "$6", note: "From the halal cart. White sauce, hot sauce. The bodybuilder's bodega meal." },
       { name: "Boiled Eggs", origin: "Universal", price: "$0.30/egg", note: "Meal prep. A dozen boiled Sunday night. Two after every session. No excuses." },
       { name: "PB on Whole Wheat", origin: "American", price: "$0.75", note: "Peanut butter, whole wheat bread. The cheapest muscle fuel that works." },
       { name: "Beef Patty", origin: "Jamaican", price: "$3", note: "From the Jamaican spot on Slauson. Flaky crust, spiced beef. Strength food." },
+    ],
+  },
+  {
+    id: "court-kings",
+    name: "Court Kings",
+    motto: "The court doesn't lie. Your game speaks.",
+    location: "Korean Bell Court / Compton / Watts",
+    discipline: "Basketball & Tennis",
+    vibe: "Sunset games at the Korean Bell court with Catalina on the horizon. The twins run the court, the tennis phenom serves aces on cracked concrete. Proving greatness comes from anywhere.",
+    members: [
+      "iconic-latina-twin-a", "iconic-latina-twin-b", "iconic-tennis-phenom",
+      "w3-03-sprinter", "w1-08-front-lever"
+    ],
+    food: [
+      { name: "Tamales", origin: "Mexican", price: "$2", note: "From the lady outside the park. Pork or chicken. Unwrap, eat, dominate. The twins' pre-game ritual." },
+      { name: "Mangonada", origin: "Mexican", price: "$4", note: "Mango sorbet, chamoy, tajín, lime. From the paletero. The taste of a South LA summer." },
+      { name: "Arroz con Leche", origin: "Mexican", price: "$1.50 homemade", note: "Rice pudding with cinnamon. Abuela's recipe. The sweet that tastes like home." },
+      { name: "Aguas Frescas", origin: "Mexican", price: "$2", note: "Tamarindo or jamaica. Big cups from the cart. The court's hydration station." },
     ],
   },
 ];
@@ -291,7 +310,7 @@ export const mentorships: Mentorship[] = [
     lesson: "You don't need to be whole to be complete. You just need to move."
   },
   {
-    mentorId: "hood-faceless",
+    mentorId: "cali-faceless",
     menteeId: "stocky-street",
     story: "No words needed. They train in silence. The heaviest sets, the longest holds. Respect built through sweat.",
     lesson: "Talk less. Lift more. The work speaks."
