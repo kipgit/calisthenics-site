@@ -16,6 +16,15 @@ import {
   type Character,
 } from "@/lib/characters";
 import {
+  trainingCrews,
+  mentorships,
+  getCrewsForCharacter,
+  getMentorshipsForCharacter,
+  type TrainingCrew,
+  type Mentorship,
+  type FoodItem,
+} from "@/lib/connections";
+import {
   Copy,
   Check,
   X,
@@ -30,6 +39,10 @@ import {
   RotateCcw,
   MapPin,
   Dumbbell,
+  Heart,
+  UtensilsCrossed,
+  ArrowRight,
+  Network,
 } from "lucide-react";
 
 function copyToClipboard(text: string) {
@@ -44,6 +57,7 @@ function NavBar({ activeSection }: { activeSection: string }) {
     { id: "scenes", label: "Scenes", icon: MapPin },
     { id: "palette", label: "Palette", icon: Palette },
     { id: "style", label: "Style Guide", icon: Eye },
+    { id: "connections", label: "Crews", icon: Network },
     { id: "prompts", label: "Prompts", icon: FileText },
   ];
 
@@ -1082,6 +1096,269 @@ function PromptLibrarySection() {
   );
 }
 
+/* ─── Connections Section — Training Crews, Mentorships & Food Culture ─── */
+function ConnectionsSection() {
+  const [activeCrew, setActiveCrew] = useState<string>(trainingCrews[0].id);
+  const [showMentorships, setShowMentorships] = useState(false);
+  const [expandedFood, setExpandedFood] = useState<string | null>(null);
+
+  const crew = trainingCrews.find(c => c.id === activeCrew)!;
+  const crewMembers = crew.members.map(id => characters.find(c => c.id === id)).filter(Boolean) as Character[];
+
+  return (
+    <section id="connections" className="py-24 relative">
+      <div className="container">
+        {/* Section Header */}
+        <div className="mb-16">
+          <span className="font-mono text-xs text-[#5ECFFF] tracking-[0.3em] uppercase">Training Crews & Bonds</span>
+          <h2 className="font-display font-bold text-4xl md:text-5xl mt-3 mb-4">
+            Who Trains <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5ECFFF] to-[#A87FE8]">Together</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl text-lg">
+            Movement is communal. These crews train together, eat together, and push each other.
+            Every character belongs to a crew. Every crew has a table.
+          </p>
+        </div>
+
+        {/* View Toggle */}
+        <div className="flex gap-3 mb-10">
+          <button
+            onClick={() => setShowMentorships(false)}
+            className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              !showMentorships
+                ? "bg-gradient-to-r from-[#5ECFFF]/20 to-[#A87FE8]/20 text-foreground border border-[#5ECFFF]/30"
+                : "text-muted-foreground hover:text-foreground border border-border hover:border-[#5ECFFF]/20"
+            }`}
+          >
+            <Network className="w-4 h-4 inline mr-2" />Training Crews ({trainingCrews.length})
+          </button>
+          <button
+            onClick={() => setShowMentorships(true)}
+            className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              showMentorships
+                ? "bg-gradient-to-r from-[#5ECFFF]/20 to-[#A87FE8]/20 text-foreground border border-[#5ECFFF]/30"
+                : "text-muted-foreground hover:text-foreground border border-border hover:border-[#5ECFFF]/20"
+            }`}
+          >
+            <Heart className="w-4 h-4 inline mr-2" />Mentorships ({mentorships.length})
+          </button>
+        </div>
+
+        {/* Training Crews View */}
+        {!showMentorships && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Crew Selector Sidebar */}
+            <div className="lg:col-span-3 space-y-2">
+              {trainingCrews.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => { setActiveCrew(c.id); setExpandedFood(null); }}
+                  className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-300 group ${
+                    activeCrew === c.id
+                      ? "bg-gradient-to-r from-[#5ECFFF]/15 to-[#A87FE8]/10 border border-[#5ECFFF]/30 shadow-lg shadow-[#5ECFFF]/5"
+                      : "border border-transparent hover:border-border hover:bg-white/5"
+                  }`}
+                >
+                  <div className="font-display font-bold text-sm">{c.name}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{c.discipline}</div>
+                  <div className="text-xs text-muted-foreground/60 mt-0.5">{c.members.length} members</div>
+                </button>
+              ))}
+            </div>
+
+            {/* Crew Detail Panel */}
+            <div className="lg:col-span-9">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={crew.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {/* Crew Header */}
+                  <div className="rounded-2xl border border-border bg-card/50 backdrop-blur-sm p-6 mb-6">
+                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-display font-bold text-2xl">{crew.name}</h3>
+                        <p className="text-[#5ECFFF] font-mono text-sm mt-1">"{crew.motto}"</p>
+                        <div className="flex flex-wrap gap-3 mt-3">
+                          <span className="text-xs bg-white/5 border border-border rounded-full px-3 py-1">
+                            <MapPin className="w-3 h-3 inline mr-1" />{crew.location}
+                          </span>
+                          <span className="text-xs bg-white/5 border border-border rounded-full px-3 py-1">
+                            <Dumbbell className="w-3 h-3 inline mr-1" />{crew.discipline}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground text-sm mt-4 leading-relaxed">{crew.vibe}</p>
+                  </div>
+
+                  {/* Crew Members Grid */}
+                  <div className="mb-6">
+                    <h4 className="font-display font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">
+                      <Users className="w-4 h-4 inline mr-2" />The Crew
+                    </h4>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                      {crewMembers.map((char) => (
+                        <div
+                          key={char.id}
+                          className="group rounded-xl border border-border bg-card/30 overflow-hidden hover:border-[#5ECFFF]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[#5ECFFF]/5"
+                        >
+                          <div className="aspect-[3/4] overflow-hidden">
+                            <img
+                              src={char.imageUrl}
+                              alt={char.name}
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="p-3">
+                            <div className="font-display font-bold text-xs truncate">{char.name}</div>
+                            <div className="text-[10px] text-muted-foreground mt-0.5">{char.activity}</div>
+                            <div className="flex items-center gap-1.5 mt-1.5">
+                              <div
+                                className="w-3 h-3 rounded-full border border-white/20"
+                                style={{ backgroundColor: char.skinToneHex }}
+                              />
+                              <span className="text-[10px] text-muted-foreground">{char.skinTone}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Food Culture Panel */}
+                  <div className="rounded-2xl border border-border bg-gradient-to-br from-card/50 to-card/30 backdrop-blur-sm p-6">
+                    <h4 className="font-display font-bold text-sm uppercase tracking-wider text-muted-foreground mb-1">
+                      <UtensilsCrossed className="w-4 h-4 inline mr-2" />What They Eat
+                    </h4>
+                    <p className="text-xs text-muted-foreground/60 mb-5">Movement is free. Food should be accessible.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {crew.food.map((item, i) => (
+                        <button
+                          key={i}
+                          onClick={() => setExpandedFood(expandedFood === `${crew.id}-${i}` ? null : `${crew.id}-${i}`)}
+                          className="text-left rounded-xl border border-border bg-white/[0.02] hover:bg-white/[0.05] p-4 transition-all duration-300 hover:border-[#5ECFFF]/20"
+                        >
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <div className="font-display font-bold text-sm">{item.name}</div>
+                              <div className="flex items-center gap-2 mt-1">
+                                <span className="text-[10px] bg-[#5ECFFF]/10 text-[#5ECFFF] rounded-full px-2 py-0.5">{item.origin}</span>
+                                {item.price && (
+                                  <span className="text-[10px] bg-green-500/10 text-green-400 rounded-full px-2 py-0.5">{item.price}</span>
+                                )}
+                              </div>
+                            </div>
+                            <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${
+                              expandedFood === `${crew.id}-${i}` ? "rotate-180" : ""
+                            }`} />
+                          </div>
+                          <AnimatePresence>
+                            {expandedFood === `${crew.id}-${i}` && (
+                              <motion.p
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                exit={{ opacity: 0, height: 0 }}
+                                className="text-xs text-muted-foreground mt-3 leading-relaxed"
+                              >
+                                {item.note}
+                              </motion.p>
+                            )}
+                          </AnimatePresence>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        )}
+
+        {/* Mentorships View */}
+        {showMentorships && (
+          <div className="space-y-4">
+            <p className="text-muted-foreground text-sm mb-8 max-w-2xl">
+              Every great athlete had someone who believed in them first. These bonds shape the Moveseum universe — 
+              wisdom passed down, skills shared, and the quiet understanding that we grow faster together.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {mentorships.map((m, i) => {
+                const mentor = characters.find(c => c.id === m.mentorId);
+                const mentee = characters.find(c => c.id === m.menteeId);
+                if (!mentor || !mentee) return null;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    className="rounded-2xl border border-border bg-card/30 backdrop-blur-sm p-5 hover:border-[#A87FE8]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[#A87FE8]/5"
+                  >
+                    {/* Mentor → Mentee Visual */}
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#5ECFFF]/40">
+                          <img src={mentor.imageUrl} alt={mentor.name} className="w-full h-full object-cover object-top" />
+                        </div>
+                        <div>
+                          <div className="font-display font-bold text-xs">{mentor.name}</div>
+                          <div className="text-[10px] text-[#5ECFFF]">Mentor</div>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#A87FE8] shrink-0" />
+                      <div className="flex items-center gap-2">
+                        <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#A87FE8]/40">
+                          <img src={mentee.imageUrl} alt={mentee.name} className="w-full h-full object-cover object-top" />
+                        </div>
+                        <div>
+                          <div className="font-display font-bold text-xs">{mentee.name}</div>
+                          <div className="text-[10px] text-[#A87FE8]">Mentee</div>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Story */}
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-3">{m.story}</p>
+                    {/* Lesson */}
+                    <div className="rounded-lg bg-gradient-to-r from-[#5ECFFF]/5 to-[#A87FE8]/5 border border-[#5ECFFF]/10 px-4 py-3">
+                      <div className="text-[10px] uppercase tracking-wider text-[#5ECFFF] mb-1 font-mono">The Lesson</div>
+                      <p className="text-xs text-foreground/80 italic leading-relaxed">"{m.lesson}"</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Food Philosophy Footer */}
+        <div className="mt-16 rounded-2xl border border-border bg-gradient-to-r from-[#5ECFFF]/5 via-transparent to-[#A87FE8]/5 p-8">
+          <h4 className="font-display font-bold text-lg mb-3">Food Philosophy</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
+            <div className="flex gap-3">
+              <span className="text-[#5ECFFF] text-lg">01</span>
+              <p><strong className="text-foreground">Movement is free.</strong> Food should be accessible. Rice and beans is a complete protein. Fruit from the tree is free.</p>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-[#5ECFFF] text-lg">02</span>
+              <p><strong className="text-foreground">Cultural pride.</strong> Abuela's recipes, mom's meal prep, the neighborhood spot. You eat where you're from.</p>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-[#5ECFFF] text-lg">03</span>
+              <p><strong className="text-foreground">Treat days are real.</strong> Pan dulce, paletas, chin chin — joy is part of health. You bring enough for the crew.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Footer ─── */
 function Footer() {
   return (
@@ -1132,6 +1409,7 @@ export default function Home() {
       <ScenesSection />
       <PaletteSection />
       <StyleGuideSection />
+      <ConnectionsSection />
       <PromptLibrarySection />
       <Footer />
     </div>
