@@ -118,14 +118,14 @@ function HeroSection() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="font-mono text-xs tracking-[0.3em] uppercase text-[#5ECFFF] mb-4">
-                A Transmedia Fitness Fiction Universe — Where Movement Mastery Is a Visible Superpower
+                You Already Know What It Feels Like
               </p>
               <h1 className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
-                <span className="text-gradient-neural">Cali-sthenics</span>
+                <span className="text-gradient-neural">Your Body</span>
                 <br />
-                <span className="text-foreground">Character</span>
+                <span className="text-foreground">Remembers</span>
                 <br />
-                <span className="text-muted-foreground">Universe</span>
+                <span className="text-muted-foreground">Something</span>
               </h1>
             </motion.div>
 
@@ -135,7 +135,7 @@ function HeroSection() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="text-lg text-muted-foreground max-w-md leading-relaxed"
             >
-              A world with internal logic, recurring characters, locations with history, and stories that happen over time. The real product inside the fictional frame is movement science. Every character's story leads to a training truth. You live super.
+              That moment when the bar stops being heavy. When the ground pushes back. When your skin lights up and you can't explain why. These are the stories of people who found it — on Venice bars, Watts towers, Santa Monica sand. They're not superheroes. They're you, on your best day.
             </motion.p>
 
             <motion.div
@@ -170,14 +170,14 @@ function HeroSection() {
                 href="#roster"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gradient-to-r from-[#5ECFFF] to-[#A87FE8] text-black font-semibold text-sm hover:opacity-90 transition-opacity"
               >
-                Browse Roster
+                Meet the Crew
                 <ChevronDown className="w-4 h-4" />
               </a>
               <a
-                href="#scenes"
+                href="#mission"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border text-foreground font-semibold text-sm hover:bg-white/5 transition-colors"
               >
-                CA Scenes
+                The Story
               </a>
             </motion.div>
           </div>
@@ -190,7 +190,7 @@ function HeroSection() {
             className="relative hidden lg:block"
           >
             <div className="grid grid-cols-3 gap-3">
-              {characters.slice(0, 6).map((char, i) => (
+              {["w1-01-parkour-girl", "blade-runner-sprinter", "og-elder", "w3-21-wushu", "wheelchair-basketball", "w1-05-flowrope"].map((id) => characters.find(c => c.id === id)!).filter(Boolean).map((char, i) => (
                 <motion.div
                   key={char.id}
                   initial={{ opacity: 0, y: 20 }}

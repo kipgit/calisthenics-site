@@ -163,8 +163,8 @@ export const characters: Character[] = [
   {
     id: "w1-01-parkour-girl", name: "Trace", archetype: "Speed & Agility", age: 19,
     build: "Petite, athletic", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Parkour", imageUrl: C+"w1_01_mist_petite_parkour_base-3Rkm8bBqZUqLfyRMPpwRqS.webp",
-    flipUrl: C+"w1_01_mist_petite_precisionjump-Ycx3vfcxkGUfZdnRxKYJvd.webp", flipLabel: "Precision Jump",
+    movement: "Parkour", imageUrl: C+"w1_01_mist_petite_parkour_base_4b60de89.png",
+    flipUrl: C+"w1_01_mist_petite_precisionjump_75e69f0c.png", flipLabel: "Precision Jump",
     flip2Url: C+"flip2_parkour_girl_paddleboard-HLkHbe9AyRPME8W9TxZLZq.webp", flip2Label: "Half Moon Bay SUP", flip2Setting: "Ocean",
     category: "wave1", tags: ["petite","feminine","parkour","agile"], activity: "Parkour", setting: "Urban"
   },
@@ -179,64 +179,64 @@ export const characters: Character[] = [
     id: "w1-03-curvy-longboarder", name: "Glide", archetype: "Flow & Core", age: 24,
     build: "Curvy, athletic", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
     movement: "Longboarding", imageUrl: C+"w1_03_dusk_longboarder_base_fixed_fd472bd3.png",
-    flipUrl: C+"w1_03_dusk_curvy_downhillslide-QQdFBjxBfqDcJbPmSgRiYD.webp", flipLabel: "Downhill Slide",
+    flipUrl: C+"w1_03_dusk_curvy_downhillslide_217b588c.png", flipLabel: "Downhill Slide",
     flip2Url: C+"flip2_glide_smpier-E3YRjLx5iU2jeaogMtN6Fx.webp", flip2Label: "Santa Monica Pier", flip2Setting: "Santa Monica Pier",
     category: "wave1", tags: ["curvy","feminine","longboard","flow"], activity: "Longboarding", setting: "Coastal"
   },
   {
     id: "w1-04-elder-lsit", name: "Elder L-Sit Master", archetype: "Wisdom & Balance", age: 68,
     build: "Wiry, strong", genderExpression: "Masculine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Calisthenics", imageUrl: C+"w1_04_dawn_elder_lsit_base-8nHjF6Xk5M2QoYmTvKVxqw.webp",
-    flipUrl: C+"w1_04_dawn_elder_lsit-ePxPJPjBdwBDhXKiJVCHQn.webp", flipLabel: "Park L-Sit",
+    movement: "Calisthenics", imageUrl: C+"w1_04_dawn_elder_lsit_base_93e89730.png",
+    flipUrl: C+"w1_04_dawn_elder_lsit_ea57b27a.png", flipLabel: "Park L-Sit",
     flip2Url: C+"flip2_taichi_macarthur-KSgJ4NdHFFQNpmHB4zahja.webp", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave1", tags: ["elder","masculine","calisthenics","wisdom"], activity: "Calisthenics", setting: "Park"
   },
   {
     id: "w1-05-flowrope", name: "Flowrope Artist", archetype: "Flow & Core", age: 25,
     build: "Lithe, flexible", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Flowrope", imageUrl: C+"w1_05_ember_lithe_flowrope_base-CqFVXYRKTnLqJmGqxPPdVb.webp",
-    flipUrl: C+"w1_05_ember_lithe_flowrope-gqQSqmMHWaWbcfSBVjPnXG.webp", flipLabel: "Beach Flow",
+    movement: "Flowrope", imageUrl: C+"w1_05_ember_lithe_flowrope_base_026094c4.png",
+    flipUrl: C+"w1_05_ember_lithe_flowrope_422983d5.png", flipLabel: "Beach Flow",
     flip2Url: C+"flip2_flowrope_malibu-TRX3v5UyLQJLp8NTohpGN2.webp", flip2Label: "Malibu Beach", flip2Setting: "Malibu Beach",
     category: "wave1", tags: ["lithe","feminine","flowrope","flow"], activity: "Flow Arts", setting: "Beach"
   },
   {
     id: "w1-06-weighted-dips", name: "Chains", archetype: "Raw Strength", age: 29,
     build: "Compact, muscular", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Weighted Calisthenics", imageUrl: C+"w1_06_shadow_compact_weighteddips_base-Yk8PgPjdPBYAaWJJqbHQVj.webp",
-    flipUrl: C+"w1_06_shadow_compact_weighteddips-Qf3nkuTJvBMjVLmgXfkKJb.webp", flipLabel: "Beach Dips",
+    movement: "Weighted Calisthenics", imageUrl: C+"w1_06_shadow_compact_weighteddips_base_72d364b9.png",
+    flipUrl: C+"w1_06_shadow_compact_weighteddips_597b08a7.png", flipLabel: "Beach Dips",
     flip2Url: C+"flip2_chains_venice-FnGhURF6UhbXQgWPWj3WBr.webp", flip2Label: "Venice Beach", flip2Setting: "Venice Beach Muscle Beach",
     category: "wave1", tags: ["compact","muscular","weighted","strength"], activity: "Weighted Calisthenics", setting: "Beach"
   },
   {
     id: "w1-07-hiker", name: "Vista", archetype: "Endurance", age: 31,
     build: "Fit, athletic", genderExpression: "Feminine", skinTone: "Slate", skinToneHex: "#7A8494",
-    movement: "Hiking", imageUrl: C+"w1_07_slate_fit_hiking_base-2MKNwFnXnVVPNRdMPpWxKB.webp",
-    flipUrl: C+"w1_07_slate_fit_summithike-KVmZKbmJjMUBPSbMbqFVjL.webp", flipLabel: "Summit View",
+    movement: "Hiking", imageUrl: C+"w1_07_slate_fit_hiking_base_549a0ca3.png",
+    flipUrl: C+"w1_07_slate_fit_summithike_5d8df9e6.png", flipLabel: "Summit View",
     flip2Url: C+"flip2_vista_griffith-FJnMd5vgYdayQjX4hoJHBW.webp", flip2Label: "Griffith Park", flip2Setting: "Griffith Park Summit",
     category: "wave1", tags: ["fit","feminine","hiking","endurance"], activity: "Hiking", setting: "Mountain"
   },
   {
     id: "w1-08-front-lever", name: "Lever", archetype: "Speed & Agility", age: 17,
     build: "Lean, wiry", genderExpression: "Masculine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Calisthenics", imageUrl: C+"w1_08_mist_lean_frontlever_base-dUaUWKxiNjQxhCRqnwuoXR.webp",
-    flipUrl: C+"w1_08_mist_lean_frontlever-8xfVRRqyQMJvJqgJVTJCQf.webp", flipLabel: "Santa Monica Bars",
+    movement: "Calisthenics", imageUrl: C+"w1_08_mist_lean_frontlever_base_da17f679.png",
+    flipUrl: C+"w1_08_mist_lean_frontlever_b1df55bb.png", flipLabel: "Santa Monica Bars",
     flip2Url: C+"flip2_lever_santamonica-cHWQRXdvCqxb8fGhDZUKeE.webp", flip2Label: "Santa Monica Stairs", flip2Setting: "Santa Monica Stairs",
     category: "wave1", tags: ["lean","young","calisthenics","agile"], activity: "Calisthenics", setting: "Beach"
   },
   {
     id: "w1-09-capoeira", name: "Capoeira Flow", archetype: "Flow & Core", age: 26,
     build: "Lean, athletic", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Capoeira", imageUrl: C+"w1_09_ember_lean_capoeirau_base-KfVCVJgJQbLqEEFfwJJHRE.webp",
-    flipUrl: C+"w1_09_ember_lean_capoeirau-HWLDCqUZYjRMNFpCfKRMGN.webp", flipLabel: "Sunset Au",
+    movement: "Capoeira", imageUrl: C+"w1_09_ember_lean_capoeirau_base_40c118d1.png",
+    flipUrl: C+"w1_09_ember_lean_capoeirau_3d6a8d44.png", flipLabel: "Sunset Au",
     flip2Url: C+"flip2_capoeira_venice-DGbvCEGPCkMBzJLvo6vptE.webp", flip2Label: "Venice Boardwalk", flip2Setting: "Venice Beach Boardwalk",
     category: "wave1", tags: ["lean","masculine","capoeira","flow"], activity: "Capoeira", setting: "Beach"
   },
   {
     id: "w1-10-kettlebell", name: "Rise", archetype: "Raw Strength", age: 34,
     build: "Strong, athletic", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
-    movement: "Kettlebell", imageUrl: C+"w1_10_dusk_strong_turkishgetup_base-3rVMXxJcVjEcKfMNkFNLsY.webp",
-    flipUrl: C+"w1_10_dusk_strong_turkishgetup-QZhFjPxJVLqVJqxLWBGQJN.webp", flipLabel: "Rooftop Get-Up",
-    flip2Url: C+"flip2_rise_rooftop-H3JWxFMYTNcW7kvGDDo2ny.webp", flip2Label: "LA Rooftop", flip2Setting: "Downtown LA Rooftop",
+    movement: "Kettlebell", imageUrl: C+"w1_10_dusk_strong_turkishgetup_base_087db313.png",
+    flipUrl: C+"w1_10_dusk_strong_turkishgetup_85579492.png", flipLabel: "Rooftop Get-Up",
+    flip2Url: C+"flip2_rise_rooftop_91b55cb6.png", flip2Label: "LA Rooftop", flip2Setting: "Downtown LA Rooftop",
     category: "wave1", tags: ["strong","feminine","kettlebell","strength"], activity: "Kettlebell", setting: "Rooftop"
   },
   // ═══════════════════════════════════════════
@@ -245,110 +245,110 @@ export const characters: Character[] = [
   {
     id: "w2-01-handstand-walker", name: "Handstand Walker", archetype: "Flow & Core", age: 28,
     build: "Average, athletic", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Handbalancing", imageUrl: C+"w2_01_shadow_avg_handstandwalk_base-9YzjRVJqVLqVJqxLWBGQJN.webp",
-    flipUrl: C+"w2_01_shadow_avg_handstandwalk-Qf3nkuTJvBMjVLmgXfkKJb.webp", flipLabel: "Boardwalk Walk",
+    movement: "Handbalancing", imageUrl: C+"w2_01_shadow_avg_handstandwalk_base_f6aaaea5.png",
+    flipUrl: C+"w2_01_shadow_avg_handstandwalk_70c3cf5a.png", flipLabel: "Boardwalk Walk",
     flip2Url: C+"flip2_handstand_walker_concert-kShLtpDYBLPvvFpQAX8EP3.webp", flip2Label: "Concert Handstand", flip2Setting: "Concert",
     category: "wave2", tags: ["average","masculine","handstand","balance"], activity: "Handbalancing", setting: "Boardwalk"
   },
   {
     id: "w2-02-plus-climber", name: "Grip", archetype: "Raw Strength", age: 33,
     build: "Plus-size, strong", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
-    movement: "Climbing", imageUrl: C+"w2_02_dusk_plusfemme_bouldering_base-Yk8PgPjdPBYAaWJJqbHQVj.webp",
-    flipUrl: C+"w2_02_dusk_plusfemme_bouldering-KVmZKbmJjMUBPSbMbqFVjL.webp", flipLabel: "Bouldering Send",
-    flip2Url: C+"flip2_grip_joshuatree-H3JWxFMYTNcW7kvGDDo2ny.webp", flip2Label: "Joshua Tree", flip2Setting: "Joshua Tree National Park",
+    movement: "Climbing", imageUrl: C+"w2_02_dusk_plusfemme_bouldering_base_cbaf612d.png",
+    flipUrl: C+"w2_02_dusk_plusfemme_bouldering_7b5096b1.png", flipLabel: "Bouldering Send",
+    flip2Url: C+"flip2_grip_joshuatree_f7e1cf1a.png", flip2Label: "Joshua Tree", flip2Setting: "Joshua Tree National Park",
     category: "wave2", tags: ["plus-size","feminine","climbing","inclusive"], activity: "Climbing", setting: "Gym"
   },
   {
     id: "w2-03-breakdancer", name: "Breakdance Prodigy", archetype: "Speed & Agility", age: 16,
     build: "Lean, compact", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Breakdancing", imageUrl: C+"w2_03_ember_teen_breakdance_base-3Rkm8bBqZUqLfyRMPpwRqS.webp",
-    flipUrl: C+"w2_03_ember_teen_headspin-8xfVRRqyQMJvJqgJVTJCQf.webp", flipLabel: "Headspin",
+    movement: "Breakdancing", imageUrl: C+"w2_03_ember_teen_breakdance_base_2f776c8a.png",
+    flipUrl: C+"w2_03_ember_teen_headspin_30d5f7c8.png", flipLabel: "Headspin",
     flip2Url: C+"flip2_breakdancer_paddleboard-aTmy3EpSFxsDWax49eLSyB.webp", flip2Label: "Lake Tahoe SUP", flip2Setting: "Lake",
     category: "wave2", tags: ["teen","masculine","breakdance","agile"], activity: "Breakdancing", setting: "Studio"
   },
   {
     id: "w2-04-crow-pose", name: "Crow Pose Master", archetype: "Wisdom & Balance", age: 52,
     build: "Lean, mature", genderExpression: "Masculine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Yoga", imageUrl: C+"w2_04_dawn_mature_crowpose_base-8nHjF6Xk5M2QoYmTvKVxqw.webp",
-    flipUrl: C+"w2_04_dawn_mature_crowpose-HWLDCqUZYjRMNFpCfKRMGN.webp", flipLabel: "Garden Crow",
-    flip2Url: C+"flip2_crowpose_santamonica-H3JWxFMYTNcW7kvGDDo2ny.webp", flip2Label: "Santa Monica", flip2Setting: "Santa Monica Stairs",
+    movement: "Yoga", imageUrl: C+"w2_04_dawn_mature_crowpose_base_b0175fb5.png",
+    flipUrl: C+"w2_04_dawn_mature_crowpose_676476be.png", flipLabel: "Garden Crow",
+    flip2Url: C+"flip2_crowpose_santamonica_cf8a2f37.png", flip2Label: "Santa Monica", flip2Setting: "Santa Monica Stairs",
     category: "wave2", tags: ["mature","masculine","yoga","balance"], activity: "Yoga", setting: "Garden"
   },
   {
     id: "w2-05-wall-runner", name: "Wall Runner", archetype: "Speed & Agility", age: 23,
     build: "Athletic, lean", genderExpression: "Masculine", skinTone: "Slate", skinToneHex: "#7A8494",
-    movement: "Parkour", imageUrl: C+"w2_05_slate_athletic_wallrun_base-CqFVXYRKTnLqJmGqxPPdVb.webp",
-    flipUrl: C+"w2_05_slate_athletic_wallrun-QZhFjPxJVLqVJqxLWBGQJN.webp", flipLabel: "Wall Run",
+    movement: "Parkour", imageUrl: C+"w2_05_slate_athletic_wallrun_base_f0f5ca98.png",
+    flipUrl: C+"w2_05_slate_athletic_wallrun_30abadf9.png", flipLabel: "Wall Run",
     flip2Url: C+"flip2_wallrunner_6thst-LPqLXFSmSBrCrGXwa2epDM.webp", flip2Label: "6th Street Viaduct", flip2Setting: "6th Street Viaduct, LA",
     category: "wave2", tags: ["athletic","masculine","parkour","agile"], activity: "Parkour", setting: "Urban"
   },
   {
     id: "w2-06-rings-specialist", name: "Rings Specialist", archetype: "Raw Strength", age: 24,
     build: "Compact, muscular", genderExpression: "Masculine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Gymnastics Rings", imageUrl: C+"w2_06_mist_gymnast_ironcross_base-dUaUWKxiNjQxhCRqnwuoXR.webp",
-    flipUrl: C+"w2_06_mist_gymnast_ironcross-9YzjRVJqVLqVJqxLWBGQJN.webp", flipLabel: "Iron Cross",
+    movement: "Gymnastics Rings", imageUrl: C+"w2_06_mist_gymnast_ironcross_base_d031340a.png",
+    flipUrl: C+"w2_06_mist_gymnast_ironcross_87c5e2c1.png", flipLabel: "Iron Cross",
     flip2Url: C+"flip2_rings_specialist_snowboard-HAGSHaHaj9XWvoe43JbNUG.webp", flip2Label: "Sierra Snowboard", flip2Setting: "Mountain",
     category: "wave2", tags: ["compact","masculine","rings","strength"], activity: "Gymnastics Rings", setting: "Beach"
   },
   {
     id: "w2-07-human-flag", name: "Banner", archetype: "Raw Strength", age: 29,
     build: "Curvy, strong", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Calisthenics", imageUrl: C+"w2_07_ember_curvy_humanflag_base-KfVCVJgJQbLqEEFfwJJHRE.webp",
-    flipUrl: C+"w2_07_ember_curvy_humanflag-Yk8PgPjdPBYAaWJJqbHQVj.webp", flipLabel: "Beach Flag",
+    movement: "Calisthenics", imageUrl: C+"w2_07_ember_curvy_humanflag_base_70b4f072.png",
+    flipUrl: C+"w2_07_ember_curvy_humanflag_684b0412.png", flipLabel: "Beach Flag",
     flip2Url: C+"flip2_human_flag_beach-SvWEmGXpyD2ta7Ddai7oRw.webp", flip2Label: "Santa Monica Beach Flag", flip2Setting: "Beach",
     category: "wave2", tags: ["curvy","feminine","humanflag","strength"], activity: "Calisthenics", setting: "Beach"
   },
   {
     id: "w2-08-bo-staff", name: "Bo Staff Flow", archetype: "Flow & Core", age: 31,
     build: "Tall, lean", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Flow Arts", imageUrl: C+"w2_08_shadow_tall_bostaff_base-3rVMXxJcVjEcKfMNkFNLsY.webp",
-    flipUrl: C+"w2_08_shadow_tall_bostaffflow-3Rkm8bBqZUqLfyRMPpwRqS.webp", flipLabel: "Staff Flow",
+    movement: "Flow Arts", imageUrl: C+"w2_08_shadow_tall_bostaff_base_20fc3cb7.png",
+    flipUrl: C+"w2_08_shadow_tall_bostaffflow_1ddef6c0.png", flipLabel: "Staff Flow",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_wushu_watts_0aa69af6.png", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave2", tags: ["tall","masculine","bostaff","flow"], activity: "Flow Arts", setting: "Park"
   },
   {
     id: "w2-09-ridge-hiker", name: "Ridge Hiker", archetype: "Endurance", age: 58,
     build: "Fit, mature", genderExpression: "Feminine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Hiking", imageUrl: C+"w2_09_dawn_maturefemme_ridgehike_base-2MKNwFnXnVVPNRdMPpWxKB.webp",
-    flipUrl: C+"w2_09_dawn_maturefemme_ridgehike-8nHjF6Xk5M2QoYmTvKVxqw.webp", flipLabel: "Coastal Ridge",
+    movement: "Hiking", imageUrl: C+"w2_09_dawn_maturefemme_ridgehike_base_db7591f7.png",
+    flipUrl: C+"w2_09_dawn_maturefemme_ridgehike_f7000fb9.png", flipLabel: "Coastal Ridge",
     category: "wave2", tags: ["mature","feminine","hiking","endurance"], activity: "Hiking", setting: "Coastal"
   },
   {
     id: "w2-10-longboard-dancer", name: "Longboard Dancer", archetype: "Flow & Core", age: 22,
     build: "Lean, graceful", genderExpression: "Non-binary", skinTone: "Dusk", skinToneHex: "#8A7E78",
-    movement: "Longboarding", imageUrl: C+"w2_10_dusk_lean_longboarddance_base-Ycx3vfcxkGUfZdnRxKYJvd.webp",
-    flipUrl: C+"w2_10_dusk_lean_longboarddance-CqFVXYRKTnLqJmGqxPPdVb.webp", flipLabel: "Board Dance",
+    movement: "Longboarding", imageUrl: C+"w2_10_dusk_lean_longboarddance_base_9996e903.png",
+    flipUrl: C+"w2_10_dusk_lean_longboarddance_7ff1bebf.png", flipLabel: "Board Dance",
     flip2Url: C+"flip2_longboarddancer_sanpedro-Pk8mmWw5puWAtzsLaPE6mP.webp", flip2Label: "San Pedro SK8", flip2Setting: "Channel Street Skatepark, San Pedro",
     category: "wave2", tags: ["lean","non-binary","longboard","flow"], activity: "Longboarding", setting: "Boardwalk"
   },
   {
     id: "w2-11-planche", name: "Planche Machine", archetype: "Raw Strength", age: 27,
     build: "Compact, powerful", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Calisthenics", imageUrl: C+"w2_11_shadow_compact_planche_base-FQZK8xwMqXFhm8cXKqPfLr.webp",
-    flipUrl: C+"w2_11_shadow_compact_planche-dUaUWKxiNjQxhCRqnwuoXR.webp", flipLabel: "Full Planche",
+    movement: "Calisthenics", imageUrl: C+"w2_11_shadow_compact_planche_base_25c86879.png",
+    flipUrl: C+"w2_11_shadow_compact_planche_51b5156c.png", flipLabel: "Full Planche",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_muscleup_watts_2f54a878.png", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave2", tags: ["compact","masculine","planche","strength"], activity: "Calisthenics", setting: "Park"
   },
   {
     id: "w2-12-slackline", name: "Slackline Artist", archetype: "Flow & Core", age: 23,
     build: "Lean, balanced", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Slacklining", imageUrl: C+"w2_12_mist_lean_slackline_base-QQdFBjxBfqDcJbPmSgRiYD.webp",
-    flipUrl: C+"w2_12_mist_lean_slackline-KfVCVJgJQbLqEEFfwJJHRE.webp", flipLabel: "Palm Tree Line",
+    movement: "Slacklining", imageUrl: C+"w2_12_mist_lean_slackline_base_ca99ef72.png",
+    flipUrl: C+"w2_12_mist_lean_slackline_a024434c.png", flipLabel: "Palm Tree Line",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_slackline_macarthur_bd2f538a.png", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave2", tags: ["lean","feminine","slackline","balance"], activity: "Slacklining", setting: "Beach"
   },
   {
     id: "w2-13-weighted-pullup", name: "Iron Youth", archetype: "Raw Strength", age: 18,
     build: "Athletic, developing", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Weighted Calisthenics", imageUrl: C+"w2_13_ember_teen_weightedpullup_base-ePxPJPjBdwBDhXKiJVCHQn.webp",
-    flipUrl: C+"w2_13_ember_teen_weightedpullup-3rVMXxJcVjEcKfMNkFNLsY.webp", flipLabel: "+90lb Pull-Up",
+    movement: "Weighted Calisthenics", imageUrl: C+"w2_13_ember_teen_weightedpullup_base_b065e6d5.png",
+    flipUrl: C+"w2_13_ember_teen_weightedpullup_a05a330f.png", flipLabel: "+90lb Pull-Up",
     category: "wave2", tags: ["teen","masculine","weighted","strength"], activity: "Weighted Calisthenics", setting: "Gym"
   },
   {
     id: "w2-14-ground-flow", name: "Ground Flow Artist", archetype: "Flow & Core", age: 30,
     build: "Average, flexible", genderExpression: "Non-binary", skinTone: "Slate", skinToneHex: "#7A8494",
-    movement: "Ground Flow", imageUrl: C+"w2_14_slate_avg_groundflow_base-gqQSqmMHWaWbcfSBVjPnXG.webp",
-    flipUrl: C+"w2_14_slate_avg_groundflow-2MKNwFnXnVVPNRdMPpWxKB.webp", flipLabel: "Forest Flow",
+    movement: "Ground Flow", imageUrl: C+"w2_14_slate_avg_groundflow_base_28968367.png",
+    flipUrl: C+"w2_14_slate_avg_groundflow_8d4ce779.png", flipLabel: "Forest Flow",
     flip2Url: C+"flip2_ground_flow_concert-Rb8s7VUYaNRmw95nuabaPb.webp", flip2Label: "Festival Flow Circle", flip2Setting: "Concert",
     category: "wave2", tags: ["average","non-binary","groundflow","flow"], activity: "Ground Flow", setting: "Forest"
   },
@@ -358,126 +358,126 @@ export const characters: Character[] = [
   {
     id: "w3-01-rope-climber", name: "Rope Climber", archetype: "Raw Strength", age: 34,
     build: "Muscular, powerful", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Rope Climbing", imageUrl: C+"w3_01_shadow_muscular_ropeclimb_base-Ycx3vfcxkGUfZdnRxKYJvd.webp",
-    flipUrl: C+"w3_01_shadow_muscular_ropeclimb-Qf3nkuTJvBMjVLmgXfkKJb.webp", flipLabel: "Legless Climb",
+    movement: "Rope Climbing", imageUrl: C+"w3_01_shadow_muscular_ropeclimb_base_55aaddee.png",
+    flipUrl: C+"w3_01_shadow_muscular_ropeclimb_a52f32e8.png", flipLabel: "Legless Climb",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_muscleup_watts_2f54a878.png", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave3", tags: ["muscular","masculine","rope","strength"], activity: "Rope Climbing", setting: "Gym"
   },
   {
     id: "w3-02-acro-yoga", name: "Acro Yoga Duo", archetype: "Flow & Core", age: 27,
     build: "Athletic, balanced", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
-    movement: "Acro Yoga", imageUrl: C+"w3_02_dusk_athletic_acroyoga_base-FQZK8xwMqXFhm8cXKqPfLr.webp",
-    flipUrl: C+"w3_02_dusk_athletic_acroyoga-KVmZKbmJjMUBPSbMbqFVjL.webp", flipLabel: "Beach Acro",
+    movement: "Acro Yoga", imageUrl: C+"w3_02_dusk_athletic_acroyoga_base_14f61e65.png",
+    flipUrl: C+"w3_02_dusk_athletic_acroyoga_dd85d400.png", flipLabel: "Beach Acro",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_yoga_smpier_094c2868.png", flip2Label: "Santa Monica Pier", flip2Setting: "Santa Monica Pier Beach",
     category: "wave3", tags: ["athletic","feminine","acroyoga","partner"], activity: "Acro Yoga", setting: "Beach"
   },
   {
     id: "w3-03-sprinter", name: "Bolt", archetype: "Speed & Agility", age: 24,
     build: "Lean, explosive", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Sprinting", imageUrl: C+"w3_03_ember_lean_sprint_base-QQdFBjxBfqDcJbPmSgRiYD.webp",
-    flipUrl: C+"w3_03_ember_lean_sprintstart-8xfVRRqyQMJvJqgJVTJCQf.webp", flipLabel: "Block Start",
+    movement: "Sprinting", imageUrl: C+"w3_03_ember_lean_sprint_base_d8701544.png",
+    flipUrl: C+"w3_03_ember_lean_sprintstart_1564e6ab.png", flipLabel: "Block Start",
     flip2Url: C+"flip2_runner_macarthur-Qz85HJ4ccUu3UbB7DaN98M.webp", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave3", tags: ["lean","masculine","sprint","speed"], activity: "Running", setting: "Track"
   },
   {
     id: "w3-04-first-pullup", name: "First Pull-Up Kid", archetype: "Foundation", age: 12,
     build: "Young, developing", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Calisthenics", imageUrl: C+"w3_04_mist_young_firstpullup_base-ePxPJPjBdwBDhXKiJVCHQn.webp",
-    flipUrl: C+"w3_04_mist_young_firstpullup-HWLDCqUZYjRMNFpCfKRMGN.webp", flipLabel: "First Pull-Up!",
+    movement: "Calisthenics", imageUrl: C+"w3_04_mist_young_firstpullup_base_a40e9837.png",
+    flipUrl: C+"w3_04_mist_young_firstpullup_fedd1fd3.png", flipLabel: "First Pull-Up!",
     flip2Url: C+"flip2_firstpullup_watts-dVFZqgAmszWUNdXBKxS2jq.webp", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave3", tags: ["young","feminine","beginner","inspiring"], activity: "Calisthenics", setting: "Park"
   },
   {
     id: "w3-05-poi-spinner", name: "Poi Spinner", archetype: "Flow & Core", age: 26,
     build: "Lithe, graceful", genderExpression: "Feminine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Poi Spinning", imageUrl: C+"w3_05_dawn_lithe_poispinner_base-gqQSqmMHWaWbcfSBVjPnXG.webp",
-    flipUrl: C+"w3_05_dawn_lithe_poispinner-QZhFjPxJVLqVJqxLWBGQJN.webp", flipLabel: "Fire Poi",
+    movement: "Poi Spinning", imageUrl: C+"w3_05_dawn_lithe_poispinner_base_226453bf.png",
+    flipUrl: C+"w3_05_dawn_lithe_poispinner_12159aec.png", flipLabel: "Fire Poi",
     flip2Url: C+"flip2_flowrope_malibu-TRX3v5UyLQJLp8NTohpGN2.webp", flip2Label: "Malibu Beach", flip2Setting: "Malibu Beach",
     category: "wave3", tags: ["lithe","feminine","poi","flow"], activity: "Flow Arts", setting: "Beach"
   },
   {
     id: "w3-06-mountain-biker", name: "Mountain Biker", archetype: "Endurance", age: 29,
     build: "Athletic, lean", genderExpression: "Masculine", skinTone: "Slate", skinToneHex: "#7A8494",
-    movement: "Mountain Biking", imageUrl: C+"w3_06_slate_athletic_mtb_base-Qf3nkuTJvBMjVLmgXfkKJb.webp",
-    flipUrl: C+"w3_06_slate_athletic_mtbtrail-9YzjRVJqVLqVJqxLWBGQJN.webp", flipLabel: "Trail Shred",
+    movement: "Mountain Biking", imageUrl: C+"w3_06_slate_athletic_mtb_base_3939f9cb.png",
+    flipUrl: C+"w3_06_slate_athletic_mtbtrail_f0701e26.png", flipLabel: "Trail Shred",
     flip2Url: C+"flip2_mtb_griffith-Tve8pUBjeCPNXmKRQBwVb4.webp", flip2Label: "Griffith Park", flip2Setting: "Griffith Park Trails",
     category: "wave3", tags: ["athletic","masculine","mtb","endurance"], activity: "Mountain Biking", setting: "Mountain"
   },
   {
     id: "w3-07-ocean-swimmer", name: "Current", archetype: "Endurance", age: 31,
     build: "Lean, streamlined", genderExpression: "Masculine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Swimming", imageUrl: C+"w3_07_mist_swimmer_openwater_base-KVmZKbmJjMUBPSbMbqFVjL.webp",
-    flipUrl: C+"w3_07_mist_swimmer_openwater-Yk8PgPjdPBYAaWJJqbHQVj.webp", flipLabel: "Open Water",
+    movement: "Swimming", imageUrl: C+"w3_07_mist_swimmer_openwater_base_c74429b0.png",
+    flipUrl: C+"w3_07_mist_swimmer_openwater_bfa229b5.png", flipLabel: "Open Water",
     flip2Url: C+"flip2_glide_smpier-E3YRjLx5iU2jeaogMtN6Fx.webp", flip2Label: "Santa Monica", flip2Setting: "Santa Monica Beach",
     category: "wave3", tags: ["lean","masculine","swimming","endurance"], activity: "Swimming", setting: "Ocean"
   },
   {
     id: "w3-08-dance-fitness", name: "Rhythm", archetype: "Flow & Core", age: 32,
     build: "Curvy, energetic", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Dance Fitness", imageUrl: C+"w3_08_ember_curvy_dancefitness_base-8xfVRRqyQMJvJqgJVTJCQf.webp",
-    flipUrl: C+"w3_08_ember_curvy_dancefitness-3Rkm8bBqZUqLfyRMPpwRqS.webp", flipLabel: "Studio Dance",
+    movement: "Dance Fitness", imageUrl: C+"w3_08_ember_curvy_dancefitness_base_e6ab05bf.png",
+    flipUrl: C+"w3_08_ember_curvy_dancefitness_1ba38986.png", flipLabel: "Studio Dance",
     flip2Url: C+"flip2_bboy_watts-HYju7ETg4mexSgLvMtibTf.webp", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave3", tags: ["curvy","feminine","dance","energetic"], activity: "Dancing", setting: "Studio"
   },
   {
     id: "w3-09-obstacle-racer", name: "Gauntlet", archetype: "Raw Strength", age: 30,
     build: "Muscular, functional", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Obstacle Course", imageUrl: C+"w3_09_shadow_muscular_monkeybars_base-HWLDCqUZYjRMNFpCfKRMGN.webp",
-    flipUrl: C+"w3_09_shadow_muscular_monkeybars-8nHjF6Xk5M2QoYmTvKVxqw.webp", flipLabel: "Monkey Bars",
+    movement: "Obstacle Course", imageUrl: C+"w3_09_shadow_muscular_monkeybars_base_34d851ca.png",
+    flipUrl: C+"w3_09_shadow_muscular_monkeybars_259125a2.png", flipLabel: "Monkey Bars",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_parkour_macarthur_7fbc46ba.png", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave3", tags: ["muscular","masculine","obstacle","strength"], activity: "Obstacle Course", setting: "Outdoor"
   },
   {
     id: "w3-10-tai-chi", name: "Tai Chi Practitioner", archetype: "Wisdom & Balance", age: 45,
     build: "Lean, centered", genderExpression: "Masculine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Tai Chi", imageUrl: C+"w3_10_dawn_lean_taichi_base-QZhFjPxJVLqVJqxLWBGQJN.webp",
-    flipUrl: C+"w3_10_dawn_lean_taichiwave-CqFVXYRKTnLqJmGqxPPdVb.webp", flipLabel: "Wave Hands",
+    movement: "Tai Chi", imageUrl: C+"w3_10_dawn_lean_taichi_base_a8ba12a8.png",
+    flipUrl: C+"w3_10_dawn_lean_taichiwave_95e55a66.png", flipLabel: "Wave Hands",
     flip2Url: C+"flip2_taichi_macarthur-KSgJ4NdHFFQNpmHB4zahja.webp", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave3", tags: ["lean","masculine","taichi","balance"], activity: "Tai Chi", setting: "Garden"
   },
   {
     id: "w3-11-wheelchair-athlete", name: "Inversion", archetype: "Adaptive Power", age: 28,
     build: "Muscular upper body", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Adaptive Calisthenics", imageUrl: C+"w3_11_ember_wheelchair_handstand_base-9YzjRVJqVLqVJqxLWBGQJN.webp",
-    flipUrl: C+"w3_11_ember_wheelchair_handstand-dUaUWKxiNjQxhCRqnwuoXR.webp", flipLabel: "Chair Handstand",
+    movement: "Adaptive Calisthenics", imageUrl: C+"w3_11_ember_wheelchair_handstand_base_34a4161b.png",
+    flipUrl: C+"w3_11_ember_wheelchair_handstand_86d8d6da.png", flipLabel: "Chair Handstand",
     category: "wave3", tags: ["muscular","masculine","wheelchair","adaptive"], activity: "Adaptive Calisthenics", setting: "Park"
   },
   {
     id: "w3-12-tricking", name: "Flash", archetype: "Speed & Agility", age: 21,
     build: "Lean, explosive", genderExpression: "Masculine", skinTone: "Slate", skinToneHex: "#7A8494",
-    movement: "Tricking", imageUrl: C+"w3_12_slate_lean_tricking_base-Yk8PgPjdPBYAaWJJqbHQVj.webp",
-    flipUrl: C+"w3_12_slate_lean_corkscrew-KfVCVJgJQbLqEEFfwJJHRE.webp", flipLabel: "Corkscrew",
+    movement: "Tricking", imageUrl: C+"w3_12_slate_lean_tricking_base_1ecc65c5.png",
+    flipUrl: C+"w3_12_slate_lean_corkscrew_5f8b4ab2.png", flipLabel: "Corkscrew",
     flip2Url: C+"flip2_bboy_watts-HYju7ETg4mexSgLvMtibTf.webp", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave3", tags: ["lean","masculine","tricking","agile"], activity: "Tricking", setting: "Beach"
   },
   {
     id: "w3-13-beach-yoga", name: "Tide", archetype: "Flow & Core", age: 35,
     build: "Curvy, grounded", genderExpression: "Feminine", skinTone: "Dawn", skinToneHex: "#B0A4B8",
-    movement: "Yoga", imageUrl: C+"w3_13_dawn_curvy_beachyoga_base-3Rkm8bBqZUqLfyRMPpwRqS.webp",
-    flipUrl: C+"w3_13_dawn_curvy_warrior2-3rVMXxJcVjEcKfMNkFNLsY.webp", flipLabel: "Warrior II",
+    movement: "Yoga", imageUrl: C+"w3_13_dawn_curvy_beachyoga_base_c74e2e8c.png",
+    flipUrl: C+"w3_13_dawn_curvy_warrior2_4c8e8f1e.png", flipLabel: "Warrior II",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_yoga_smpier_094c2868.png", flip2Label: "Santa Monica Pier", flip2Setting: "Santa Monica Pier Beach",
     category: "wave3", tags: ["curvy","feminine","yoga","grounded"], activity: "Yoga", setting: "Beach"
   },
   {
     id: "w3-14-urban-climber", name: "Rooftop", archetype: "Speed & Agility", age: 25,
     build: "Lean, agile", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Climbing", imageUrl: C+"w3_14_shadow_lean_urbanclimb_base-8nHjF6Xk5M2QoYmTvKVxqw.webp",
-    flipUrl: C+"w3_14_shadow_lean_dyno-2MKNwFnXnVVPNRdMPpWxKB.webp", flipLabel: "Dyno Move",
+    movement: "Climbing", imageUrl: C+"w3_14_shadow_lean_urbanclimb_base_f251fcc8.png",
+    flipUrl: C+"w3_14_shadow_lean_dyno_865d5fbe.png", flipLabel: "Dyno Move",
     flip2Url: C+"flip2_wallrunner_6thst-LPqLXFSmSBrCrGXwa2epDM.webp", flip2Label: "6th Street Viaduct", flip2Setting: "6th Street Viaduct, LA",
     category: "wave3", tags: ["lean","masculine","climbing","agile"], activity: "Climbing", setting: "Urban"
   },
   {
     id: "w3-15-jump-rope", name: "Skip", archetype: "Speed & Agility", age: 26,
     build: "Athletic, lean", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Jump Rope", imageUrl: C+"w3_15_mist_athletic_jumprope_base-CqFVXYRKTnLqJmGqxPPdVb.webp",
-    flipUrl: C+"w3_15_mist_athletic_doublunder-Ycx3vfcxkGUfZdnRxKYJvd.webp", flipLabel: "Double Unders",
+    movement: "Jump Rope", imageUrl: C+"w3_15_mist_athletic_jumprope_base_35f0aff0.png",
+    flipUrl: C+"w3_15_mist_athletic_doublunder_5cf34747.png", flipLabel: "Double Unders",
     flip2Url: C+"flip2_runner_macarthur-Qz85HJ4ccUu3UbB7DaN98M.webp", flip2Label: "MacArthur Park", flip2Setting: "MacArthur Park, LA",
     category: "wave3", tags: ["athletic","feminine","jumprope","agile"], activity: "Jump Rope", setting: "Gym"
   },
   {
     id: "w3-16-handbalancer", name: "Axis", archetype: "Flow & Core", age: 24,
     build: "Lean, precise", genderExpression: "Feminine", skinTone: "Dusk", skinToneHex: "#8A7E78",
-    movement: "Handbalancing", imageUrl: C+"w3_16_dusk_lean_handbalance_base-dUaUWKxiNjQxhCRqnwuoXR.webp",
+    movement: "Handbalancing", imageUrl: C+"w3_16_dusk_lean_handbalance_base_ead5ad95.png",
     flipUrl: C+"w3_16_dusk_lean_onearmhandstand-KsJFtug6iXaVU4giJAiMBh.webp", flipLabel: "One-Arm Stand",
     flip2Url: C+"flip2_handstand_smpier-LTsyDSg3MXLg2c8aw2zvMF.webp", flip2Label: "Santa Monica Pier", flip2Setting: "Santa Monica Pier Beach",
     category: "wave3", tags: ["lean","feminine","handbalance","precision"], activity: "Handbalancing", setting: "Rooftop"
@@ -485,7 +485,7 @@ export const characters: Character[] = [
   {
     id: "w3-17-trail-runner", name: "Trail Runner", archetype: "Endurance", age: 32,
     build: "Athletic, lean", genderExpression: "Masculine", skinTone: "Ember", skinToneHex: "#9A8070",
-    movement: "Trail Running", imageUrl: C+"w3_17_ember_athletic_trailrun_base-KfVCVJgJQbLqEEFfwJJHRE.webp",
+    movement: "Trail Running", imageUrl: C+"w3_17_ember_athletic_trailrun_base_b3519177.png",
     flipUrl: C+"w3_17_ember_athletic_trailrun-J3d2ZrkG3wi8VdyogWNFxZ.webp", flipLabel: "Coastal Trail",
     flip2Url: C+"flip2_vista_griffith-FJnMd5vgYdayQjX4hoJHBW.webp", flip2Label: "Griffith Park", flip2Setting: "Griffith Park Trails",
     category: "wave3", tags: ["athletic","masculine","running","endurance"], activity: "Running", setting: "Mountain"
@@ -493,7 +493,7 @@ export const characters: Character[] = [
   {
     id: "w3-18-muscle-up-girl", name: "Ascend", archetype: "Raw Strength", age: 19,
     build: "Petite, strong", genderExpression: "Feminine", skinTone: "Mist", skinToneHex: "#A8B0BC",
-    movement: "Calisthenics", imageUrl: C+"w3_18_mist_petite_muscleup_base-3rVMXxJcVjEcKfMNkFNLsY.webp",
+    movement: "Calisthenics", imageUrl: C+"w3_18_mist_petite_muscleup_base_362db27b.png",
     flipUrl: C+"w3_18_mist_petite_muscleup-h2nQsVNhhBo8JtrHuB5zqK.webp", flipLabel: "Beach Muscle-Up",
     flip2Url: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030484657/UqK6yzVrDtoi8FnitiKfcs/flip2_muscleup_watts_2f54a878.png", flip2Label: "Watts Towers", flip2Setting: "Watts Towers, LA",
     category: "wave3", tags: ["petite","feminine","muscleup","strength"], activity: "Calisthenics", setting: "Beach"
@@ -501,7 +501,7 @@ export const characters: Character[] = [
   {
     id: "w3-19-skate-cruiser", name: "Skate Cruiser", archetype: "Flow & Core", age: 35,
     build: "Stocky, relaxed", genderExpression: "Masculine", skinTone: "Shadow", skinToneHex: "#5A6068",
-    movement: "Skateboarding", imageUrl: C+"w3_19_shadow_stocky_skatecruise_base-2MKNwFnXnVVPNRdMPpWxKB.webp",
+    movement: "Skateboarding", imageUrl: C+"w3_19_shadow_stocky_skatecruise_base_73279378.png",
     flipUrl: C+"w3_19_shadow_stocky_skatecruise-ca5EZzNTm5P3QDcBfUVskY.webp", flipLabel: "PCH Cruise",
     flip2Url: C+"flip2_skatecruiser_6thst-iU5EcAnuGPDumcJo9HsPv7.webp", flip2Label: "6th Street Viaduct", flip2Setting: "6th Street Viaduct, LA",
     category: "wave3", tags: ["stocky","masculine","skateboard","flow"], activity: "Skateboarding", setting: "Coastal"
@@ -521,6 +521,30 @@ export const characters: Character[] = [
     flipUrl: C+"w3_21_mist_lean_wushu_butterfly-dwKVCbqm5kSYqjXK2BLfRX.webp", flipLabel: "Butterfly Kick",
     flip2Url: C+"flip2_wushu_la-X72xLHwQQXUxFqaX8p6Rcv.webp", flip2Label: "Echo Park Form", flip2Setting: "Echo Park Lake, LA",
     category: "wave3", tags: ["lean","feminine","wushu","martial arts","aerial","performance"], activity: "Wushu", setting: "Academy"
+  },
+  {
+    id: "w3-22-atomic", name: "Atomic", archetype: "Flow & Core", age: 29,
+    build: "Athletic, hockey player", genderExpression: "Masculine", skinTone: "Mist", skinToneHex: "#A8B0BC",
+    movement: "Hockey", imageUrl: C+"w3_22_mist_athletic_hockey_base-PPvsTjkjRyGiK8TxnPhWPn.webp",
+    flipUrl: C+"w3_22_mist_athletic_hockey_flip-Zg6FntQpHggcYpodTMNAb3.webp", flipLabel: "Ice Drive",
+    flip2Url: C+"flip2_atomic_fishing_malibu-NypsopdAgMx8MFHzhrskWo.webp", flip2Label: "Malibu Fishing", flip2Setting: "Malibu Coast, CA",
+    category: "wave3", tags: ["athletic","masculine","hockey","fishing","kindness","mist"], activity: "Hockey", setting: "Ice Rink"
+  },
+  {
+    id: "w3-23-tidewater", name: "Tidewater", archetype: "Wisdom & Balance", age: 27,
+    build: "Lean, ocean-adapted", genderExpression: "Feminine", skinTone: "Ember", skinToneHex: "#9A8070",
+    movement: "Marine Biology", imageUrl: C+"w3_23_ember_lean_chumash_base-Qg9pVeXS4ZB8Lj2LQapdc4.webp",
+    flipUrl: C+"w3_23_ember_lean_chumash_flip-T6Nh8x2kpVYCoDdWmzeX69.webp", flipLabel: "Channel Islands Dive",
+    flip2Url: C+"flip2_tidewater_channelislands-FLN7B7saA6oyZsTujstFEH.webp", flip2Label: "Research Vessel", flip2Setting: "Channel Islands, CA",
+    category: "wave3", tags: ["lean","feminine","marine biology","ocean","chumash","indigenous","freediving"], activity: "Ocean Swimming", setting: "Ocean"
+  },
+  {
+    id: "w3-24-doubledutch", name: "Double Dutch", archetype: "Flow & Core", age: 58,
+    build: "Strong, powerful", genderExpression: "Feminine", skinTone: "Shadow", skinToneHex: "#5A6068",
+    movement: "Double Dutch", imageUrl: C+"w3_24_shadow_strong_doubledutch_base-fFz55kMSuLvzFhgzia8Z55.webp",
+    flipUrl: C+"w3_24_shadow_strong_doubledutch_flip-GjMqrcEJY4PFdEHD5gZRmT.webp", flipLabel: "Full Flight",
+    flip2Url: C+"flip2_doubledutch_watts-E5nZcdKEPL3X7fuBgzy3Tc.webp", flip2Label: "Keep The Rhythm", flip2Setting: "Watts Towers, LA",
+    category: "wave3", tags: ["strong","feminine","double dutch","jump rope","volleyball","shadow","elder","advocate"], activity: "Double Dutch", setting: "Community Park"
   },
   // ═══════════════════════════════════════════
   // ADAPTIVE ATHLETICS CHARACTERS
@@ -712,6 +736,7 @@ export const activities = [
   "Wheelchair Street Workout", "Adaptive Climbing", "Wheelchair Dance",
   "Basketball", "Surfing", "Surfskating", "Tennis",
   "Brazilian Jiu-Jitsu", "Wushu",
+  "Hockey", "Marine Biology", "Double Dutch",
 ];
 
 export const archetypes = [
